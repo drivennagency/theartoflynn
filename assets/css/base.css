@@ -1,0 +1,322 @@
+/* ==========================================================================
+   The Art of Lynn — base.css
+   Lettertypen, design tokens, reset, typografie, knoppen & hulpklassen.
+   Volgorde van laden: base.css → layout.css → components.css → pages.css
+   ========================================================================== */
+
+/* ---------- Lettertypen (zelf gehost: AVG-vriendelijk, geen Google-verzoeken) ---------- */
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/assets/fonts/bodoni-moda-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/assets/fonts/bodoni-moda-latin-700-normal.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2');
+  font-weight: 400 900; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/assets/fonts/open-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/assets/fonts/open-sans-latin-wght-italic.woff2') format('woff2');
+  font-weight: 300 800; font-style: italic; font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Kleuren — huisstijl */
+  --brown: #38312b;            /* hoofdkleur (logo) */
+  --brown-deep: #2a241f;
+  --brown-ink: #1f1a16;
+  --brown-soft: #4a4139;
+  --brown-muted: #7a6d61;
+  --beige: #e8ddd0;
+  --beige-light: #f3ece3;
+  --sand: #cdbba6;
+  --ivory: #fbf8f4;
+  --white: #ffffff;
+  --gold: #b8976a;
+  --gold-light: #d9c19a;
+  --line: rgba(56, 49, 43, 0.14);
+  --line-light: rgba(255, 255, 255, 0.16);
+  --success: #6b8f6b;
+  --error: #a4503f;
+
+  /* Typografie */
+  --f-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --f-script: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --f-body: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-lead: clamp(1.075rem, 1rem + 0.4vw, 1.35rem);
+  --fs-h4: clamp(1.15rem, 1.05rem + 0.4vw, 1.45rem);
+  --fs-h3: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 4.25rem);
+  --fs-h1: clamp(2.6rem, 1.6rem + 4.6vw, 7.5rem);
+  --fs-mega: clamp(3.2rem, 1.5rem + 8vw, 12rem);
+
+  /* Ruimte & maten */
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --max: 2240px;
+  --max-narrow: 1240px;
+  --max-text: 780px;
+  --section-y: clamp(4.5rem, 3rem + 7vw, 11rem);
+  --radius-sm: 4px;
+  --radius: 10px;
+  --radius-lg: 22px;
+  --header-h: 84px;
+  --header-h-scrolled: 70px;
+
+  /* Beweging */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 0.25s;
+  --t: 0.5s;
+  --t-slow: 1.1s;
+
+  --shadow-soft: 0 18px 50px -24px rgba(31, 26, 22, 0.35);
+  --shadow-lift: 0 30px 80px -30px rgba(31, 26, 22, 0.55);
+}
+
+@media (min-width: 768px) {
+  :root { --header-h: 96px; --header-h-scrolled: 76px; }
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h-scrolled) + 1rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--f-body);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--brown);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+ul[role='list'], ol[role='list'] { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+::selection { background: var(--brown); color: var(--ivory); }
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+/* Taalwissel zonder 'flash' (zie inline script in <head>) */
+html.lang-pending body { opacity: 0; }
+body { transition: opacity 0.35s ease; }
+
+/* ---------- Typografie ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  font-family: var(--f-display);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.15; }
+h4 { font-size: var(--fs-h4); line-height: 1.2; }
+
+.display { text-transform: uppercase; letter-spacing: 0.035em; }
+.script {
+  font-family: var(--f-script);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.display .script { display: inline-block; padding-right: 0.06em; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0 0 1.4rem;
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+}
+.eyebrow::before {
+  content: '';
+  width: 2.4em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.eyebrow--center { justify-content: center; }
+.eyebrow--plain::before { display: none; }
+.lead { font-size: var(--fs-lead); line-height: 1.65; color: var(--brown-soft); }
+.muted { color: var(--brown-muted); }
+.text-center { text-align: center; }
+.text-balance { text-wrap: balance; }
+
+/* ---------- Containers ---------- */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.container--narrow { width: min(100% - 2 * var(--gutter), var(--max-narrow)); }
+.container--text { width: min(100% - 2 * var(--gutter), var(--max-text)); }
+
+/* ---------- Knoppen ---------- */
+.btn {
+  --btn-bg: var(--brown);
+  --btn-fg: var(--white);
+  --btn-bd: var(--brown);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 52px;
+  padding: 0.95em 2.1em;
+  font-family: var(--f-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-bd);
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t) var(--ease);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: translateY(101%);
+  border-radius: inherit;
+  transition: transform var(--t) var(--ease);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+.btn:hover, .btn:focus-visible { border-color: var(--gold); color: var(--white); box-shadow: 0 14px 34px -16px rgba(184, 151, 106, 0.8); }
+.btn:active { transform: scale(0.98); }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+
+.btn--light { --btn-bg: var(--white); --btn-fg: var(--brown); --btn-bd: var(--white); }
+.btn--outline { --btn-bg: transparent; --btn-fg: var(--brown); --btn-bd: var(--brown); }
+.btn--outline-light { --btn-bg: transparent; --btn-fg: var(--white); --btn-bd: rgba(255, 255, 255, 0.55); }
+.btn--gold { --btn-bg: var(--gold); --btn-fg: var(--white); --btn-bd: var(--gold); }
+.btn--gold::before { background: var(--brown-ink); }
+.btn--gold:hover { border-color: var(--brown-ink); }
+.btn--sm { min-height: 44px; padding: 0.75em 1.5em; font-size: 0.72rem; }
+.btn--block { width: 100%; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+.btn-row--center { justify-content: center; }
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: currentColor;
+}
+.link-arrow span { position: relative; }
+.link-arrow span::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform var(--t) var(--ease);
+}
+.link-arrow:hover span::after { transform: scaleX(0.35); }
+.link-arrow svg { width: 1.6em; height: 1em; transition: transform var(--t) var(--ease); }
+.link-arrow:hover svg { transform: translateX(6px); }
+
+/* ---------- Hulpklassen ---------- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: 0.75rem; left: 0.75rem;
+  z-index: 200;
+  padding: 0.8rem 1.2rem;
+  background: var(--brown);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  transform: translateY(-160%);
+  transition: transform var(--t-fast) var(--ease);
+}
+.skip-link:focus { transform: translateY(0); }
+.divider-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  color: var(--gold);
+}
+.divider-ornament::before, .divider-ornament::after { content: ''; width: 64px; height: 1px; background: currentColor; opacity: 0.6; }
+
+/* Scroll-animaties (alleen actief wanneer JS draait) */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+html.js .reveal.is-visible { opacity: 1; transform: none; }
+html.js .reveal--fade { transform: none; }
+html.js .reveal--scale { transform: scale(0.96); }
+
+/* ---------- Grote monitoren & ultrawide: (bijna) de volle breedte benutten ---------- */
+@media (min-width: 2000px) {
+  :root { --max: 2900px; --max-narrow: 1640px; --max-text: 920px; }
+  html { font-size: clamp(16px, 0.52vw, 21px); }
+}
+@media (min-width: 3000px) {
+  :root { --max: 3200px; --max-narrow: 2000px; }
+}

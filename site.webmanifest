@@ -1,0 +1,12 @@
+{
+  "name": "The Art of Lynn – Make-up Artist",
+  "short_name": "The Art of Lynn",
+  "icons": [
+    { "src": "/assets/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#38312b",
+  "background_color": "#fbf8f4",
+  "display": "standalone",
+  "start_url": "/"
+}

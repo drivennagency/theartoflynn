@@ -1,0 +1,387 @@
+{
+  "footnote": {
+    "nl": "Alle prijzen zijn in euro's. Staat jouw wens er niet tussen? Alles buiten de standaard behandelingen is op aanvraag.",
+    "en": "All prices are in euros. Can't find what you're looking for? Anything beyond the standard services is available on request."
+  },
+  "categories": [
+    {
+      "id": "bruiloft",
+      "link": "/services/bruidsmake-up.html",
+      "nl": {
+        "title": "Bruidsmake-up",
+        "text": "Voor de bruid en haar gezelschap. Altijd op locatie, met een rustige start van jouw grote dag."
+      },
+      "en": {
+        "title": "Bridal make-up",
+        "text": "For the bride and her party. Always on location, for a calm start to your big day."
+      },
+      "items": [
+        {
+          "nl": {
+            "name": "Proef make-up",
+            "note": "We testen jouw look en stemmen alles af op jurk, haar en wensen.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Bridal trial",
+            "note": "We test your look and match it to your dress, hair and wishes.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 75,
+          "from": false,
+          "on_request": false,
+          "duration_min": 120,
+          "duration_max": 150
+        },
+        {
+          "nl": {
+            "name": "Bruidsmake-up op de trouwdag",
+            "note": "Langhoudend en foto-proof, inclusief valse wimpers.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Bridal make-up on the wedding day",
+            "note": "Long-lasting and photo-proof, false lashes included.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 175,
+          "from": true,
+          "on_request": false,
+          "duration_min": 120,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Bruidspakket: proef + trouwdag",
+            "note": "De voordeligste keuze voor bruiden.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Bridal package: trial + wedding day",
+            "note": "The best-value choice for brides.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 230,
+          "from": true,
+          "on_request": false,
+          "duration_min": null,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Bruidsmeisje, moeder of gast",
+            "note": "Op dezelfde dag en locatie als de bruid.",
+            "suffix": "p.p.",
+            "label": ""
+          },
+          "en": {
+            "name": "Bridesmaid, mother or guest",
+            "note": "Same day and location as the bride.",
+            "suffix": "p.p.",
+            "label": ""
+          },
+          "price": 60,
+          "from": false,
+          "on_request": false,
+          "duration_min": null,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Blijven voor touch-ups",
+            "note": "Ik blijf tot na de ceremonie of fotoshoot.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Stay for touch-ups",
+            "note": "I stay until after the ceremony or photo shoot.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": null,
+          "from": false,
+          "on_request": true,
+          "duration_min": null,
+          "duration_max": null
+        }
+      ],
+      "from_price": 175
+    },
+    {
+      "id": "fotoshoot",
+      "link": "/services/fotoshoot-make-up.html",
+      "nl": {
+        "title": "Fotoshoot make-up",
+        "text": "Camera-proof make-up voor portret, zakelijke foto's, branding of een creatieve shoot."
+      },
+      "en": {
+        "title": "Photoshoot make-up",
+        "text": "Camera-proof make-up for portraits, business photos, branding or a creative shoot."
+      },
+      "items": [
+        {
+          "nl": {
+            "name": "Fotoshoot make-up",
+            "note": "Afgestemd op licht, camera en de stijl van de fotograaf.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Photoshoot make-up",
+            "note": "Tailored to the light, camera and the photographer's style.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 65,
+          "from": true,
+          "on_request": false,
+          "duration_min": 90,
+          "duration_max": 120
+        },
+        {
+          "nl": {
+            "name": "Editorial of creatieve shoot",
+            "note": "Meerdere looks, merken of shoots op maat.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Editorial or creative shoot",
+            "note": "Multiple looks, brands or bespoke shoots.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": null,
+          "from": false,
+          "on_request": true,
+          "duration_min": null,
+          "duration_max": null
+        }
+      ],
+      "from_price": null
+    },
+    {
+      "id": "evenement",
+      "link": "/services/evenementen-feesten.html",
+      "nl": {
+        "title": "Evenementen & feesten",
+        "text": "Voor het galabal, een bruiloft als gast, een verjaardag of een avondje uit."
+      },
+      "en": {
+        "title": "Events & parties",
+        "text": "For prom, a wedding as a guest, a birthday or a night out."
+      },
+      "items": [
+        {
+          "nl": {
+            "name": "Flawless / baby glow make-up",
+            "note": "Een stralende, natuurlijke huid.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Flawless / baby glow make-up",
+            "note": "Radiant, natural-looking skin.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 55,
+          "from": false,
+          "on_request": false,
+          "duration_min": 90,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Event / full glam make-up",
+            "note": "Vol, verfijnd en blijft de hele avond mooi.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Event / full glam make-up",
+            "note": "Full, refined and lasts all night.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 65,
+          "from": false,
+          "on_request": false,
+          "duration_min": 90,
+          "duration_max": 120
+        },
+        {
+          "nl": {
+            "name": "Galabal make-up",
+            "note": "Ook met vriendinnen samen te boeken.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Prom make-up",
+            "note": "Can be booked together with friends.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 60,
+          "from": false,
+          "on_request": false,
+          "duration_min": 90,
+          "duration_max": null
+        }
+      ],
+      "from_price": null
+    },
+    {
+      "id": "babyshower",
+      "link": "/services/babyshower-make-up.html",
+      "nl": {
+        "title": "Babyshower make-up",
+        "text": "Stralend en comfortabel voor de aanstaande moeder, met huidvriendelijke producten."
+      },
+      "en": {
+        "title": "Baby shower make-up",
+        "text": "Radiant and comfortable for the mother-to-be, with skin-friendly products."
+      },
+      "items": [
+        {
+          "nl": {
+            "name": "Babyshower make-up (aanstaande moeder)",
+            "note": "Zachte glow die mooi op de foto's staat.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Baby shower make-up (mother-to-be)",
+            "note": "A soft glow that looks lovely in photos.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": 60,
+          "from": false,
+          "on_request": false,
+          "duration_min": 90,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Make-up voor gasten",
+            "note": "Voor moeder, zus of vriendinnen op dezelfde dag.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Make-up for guests",
+            "note": "For mum, sister or friends on the same day.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": null,
+          "from": false,
+          "on_request": true,
+          "duration_min": null,
+          "duration_max": null
+        }
+      ],
+      "from_price": null
+    },
+    {
+      "id": "extra",
+      "link": "",
+      "nl": {
+        "title": "Extra's & reiskosten",
+        "text": "Lynn werkt altijd op locatie: bij jou thuis, op de trouwlocatie of in de studio van je fotograaf."
+      },
+      "en": {
+        "title": "Extras & travel",
+        "text": "Lynn always works on location: at your home, the wedding venue or your photographer's studio."
+      },
+      "items": [
+        {
+          "nl": {
+            "name": "Valse wimpers",
+            "note": "Toevoeging op elke make-up (bij bruidsmake-up inbegrepen).",
+            "suffix": "extra",
+            "label": ""
+          },
+          "en": {
+            "name": "False lashes",
+            "note": "Add-on to any make-up (included with bridal make-up).",
+            "suffix": "extra",
+            "label": ""
+          },
+          "price": 10,
+          "from": false,
+          "on_request": false,
+          "duration_min": null,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Reiskosten tot 25 km",
+            "note": "Vanaf 's-Gravenzande, o.a. heel het Westland.",
+            "suffix": "",
+            "label": "Gratis"
+          },
+          "en": {
+            "name": "Travel up to 25 km",
+            "note": "From 's-Gravenzande, incl. the entire Westland area.",
+            "suffix": "",
+            "label": "Free"
+          },
+          "price": null,
+          "from": false,
+          "on_request": false,
+          "duration_min": null,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Reiskosten vanaf 25 km",
+            "note": "Berekend over de extra kilometers.",
+            "suffix": "per km",
+            "label": ""
+          },
+          "en": {
+            "name": "Travel beyond 25 km",
+            "note": "Charged on the additional kilometres.",
+            "suffix": "per km",
+            "label": ""
+          },
+          "price": 0.35,
+          "from": false,
+          "on_request": false,
+          "duration_min": null,
+          "duration_max": null
+        },
+        {
+          "nl": {
+            "name": "Vroege start (vóór 07.00 uur)",
+            "note": "Bijvoorbeeld bij een vroege ceremonie.",
+            "suffix": "",
+            "label": ""
+          },
+          "en": {
+            "name": "Early start (before 7 am)",
+            "note": "For example for an early ceremony.",
+            "suffix": "",
+            "label": ""
+          },
+          "price": null,
+          "from": false,
+          "on_request": true,
+          "duration_min": null,
+          "duration_max": null
+        }
+      ],
+      "from_price": null
+    }
+  ]
+}

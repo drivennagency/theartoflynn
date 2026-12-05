@@ -1,0 +1,77 @@
+<!-- ==========================================================
+     HEADER — wordt via fetch() in elke pagina geladen (#header-placeholder)
+     Wit met bruin logo; bij scrollen bruin met wit logo (zie main.js).
+     ========================================================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="The Art of Lynn – naar de homepage" data-i18n-attr="aria-label:header.001">
+      <img class="brand-logo brand-logo--dark" src="/assets/images/logo-dark.webp" alt="The Art of Lynn – make-up artist" width="900" height="507" fetchpriority="high">
+      <img class="brand-logo brand-logo--light" src="/assets/images/logo-light.webp" alt="" width="900" height="507" aria-hidden="true">
+    </a>
+
+    <div class="header-actions">
+      <a class="header-wa" href="https://wa.me/31628245410?text=Hoi%20Lynn%2C%20ik%20kwam%20via%20je%20website%20en%20wil%20graag%20meer%20informatie%20over%20een%20make-up%20afspraak." data-wa target="_blank" rel="noopener" aria-label="Stuur een WhatsApp-bericht" data-i18n-attr="aria-label:header.002"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-whatsapp"/></svg></a>
+      <a class="btn btn--sm header-cta" href="/contact.html"><span data-i18n="cta.book.short">Boek je afspraak</span></a>
+
+      <div class="lang-switch">
+        <button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Kies taal" data-i18n-attr="aria-label:header.003">
+          <span data-lang-current>NL</span><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron"/></svg>
+        </button>
+        <ul class="lang-menu" role="list">
+          <li><button class="lang-option" type="button" data-lang="nl" lang="nl"><strong>NL</strong>Nederlands</button></li>
+          <li><button class="lang-option" type="button" data-lang="en" lang="en"><strong>EN</strong>English</button></li>
+        </ul>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu openen" data-i18n-attr="aria-label:header.004">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Hoofdmenu" data-i18n-attr="aria-label:header.005">
+  <div class="menu-grid">
+    <div class="menu-nav">
+      <ol>
+        <li class="menu-item"><a class="menu-link" href="/" data-nav="home">Home</a></li>
+        <li class="menu-item"><a class="menu-link" href="/over-mij.html" data-nav="over-mij"><span data-i18n="nav.about">Over mij</span></a></li>
+        <li class="menu-item">
+          <div class="menu-row">
+            <a class="menu-link" href="/services.html" data-nav="services">Services</a>
+            <button class="menu-sub-toggle" type="button" aria-expanded="false" aria-controls="menu-sub-services" aria-label="Toon alle services" data-i18n-attr="aria-label:header.006"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-plus"/></svg></button>
+          </div>
+          <div class="menu-sub" id="menu-sub-services">
+            <ul>
+              <li><a href="/services/bruidsmake-up.html" data-nav="services-bruiloft"><span data-i18n="nav.svc.bruiloft">Bruidsmake-up</span></a></li><li><a href="/services/fotoshoot-make-up.html" data-nav="services-fotoshoot"><span data-i18n="nav.svc.fotoshoot">Fotoshoot make-up</span></a></li><li><a href="/services/evenementen-feesten.html" data-nav="services-evenement"><span data-i18n="nav.svc.evenement">Evenementen &amp; feesten</span></a></li><li><a href="/services/babyshower-make-up.html" data-nav="services-babyshower"><span data-i18n="nav.svc.babyshower">Babyshower make-up</span></a></li>
+              <li><a href="/services.html"><span data-i18n="nav.svc.all">Alle services</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="menu-item"><a class="menu-link" href="/portfolio.html" data-nav="portfolio">Portfolio</a></li>
+        <li class="menu-item"><a class="menu-link" href="/prijslijst.html" data-nav="prijslijst"><span data-i18n="nav.prices">Prijslijst</span></a></li>
+        <li class="menu-item"><a class="menu-link" href="/contact.html" data-nav="contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <aside class="menu-aside">
+      <div class="menu-visual">
+        <canvas class="silk-canvas" data-silk="dark" data-seed="6.1" aria-hidden="true"></canvas>
+        <p data-i18n="header.007">Laat je schoonheid stralen</p>
+      </div>
+      <div>
+        <p class="menu-label" data-i18n="header.008">Contact</p>
+        <div class="menu-contact">
+          <a href="https://wa.me/31628245410?text=Hoi%20Lynn%2C%20ik%20kwam%20via%20je%20website%20en%20wil%20graag%20meer%20informatie%20over%20een%20make-up%20afspraak." data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-whatsapp"/></svg>WhatsApp</a>
+          <a href="tel:+31628245410"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-phone"/></svg>+31 6 28 24 54 10</a>
+          <a href="mailto:Lynnvwijk8@gmail.com"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-mail"/></svg>Lynnvwijk8@gmail.com</a>
+        </div>
+      </div>
+      <div class="socials">
+        <a class="social-link" href="https://www.instagram.com/theartoflynn/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-instagram"/></svg></a>
+        <a class="social-link" href="https://www.linkedin.com/in/lynn-van-wijk-46544b440/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-linkedin"/></svg></a>
+      </div>
+      <a class="btn btn--light" href="/contact.html"><span data-i18n="cta.book.long">Plan je vrijblijvende afspraak</span></a>
+    </aside>
+  </div>
+</nav>
