@@ -61,15 +61,15 @@
   --f-script: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --f-body: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
-  --fs-lead: clamp(1.075rem, 1rem + 0.4vw, 1.35rem);
-  --fs-h4: clamp(1.15rem, 1.05rem + 0.4vw, 1.45rem);
-  --fs-h3: clamp(1.35rem, 1.15rem + 0.9vw, 2rem);
-  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 4.25rem);
-  --fs-h1: clamp(2.6rem, 1.6rem + 4.6vw, 7.5rem);
-  --fs-mega: clamp(3.2rem, 1.5rem + 8vw, 12rem);
+  --fs-xs: 0.7rem;
+  --fs-sm: 0.84rem;
+  --fs-base: clamp(0.94rem, 0.9rem + 0.16vw, 1.04rem);
+  --fs-lead: clamp(1rem, 0.94rem + 0.32vw, 1.22rem);
+  --fs-h4: clamp(1.06rem, 1rem + 0.32vw, 1.3rem);
+  --fs-h3: clamp(1.22rem, 1.06rem + 0.75vw, 1.75rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2.1vw, 3.6rem);
+  --fs-h1: clamp(2.2rem, 1.45rem + 3.8vw, 6.2rem);
+  --fs-mega: clamp(2.8rem, 1.4rem + 7vw, 10rem);
 
   /* Ruimte & maten */
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
@@ -136,7 +136,6 @@ p { margin: 0 0 1.1em; }
 p:last-child { margin-bottom: 0; }
 
 /* Taalwissel zonder 'flash' (zie inline script in <head>) */
-html.lang-pending body { opacity: 0; }
 body { transition: opacity 0.35s ease; }
 
 /* ---------- Typografie ---------- */
@@ -174,15 +173,7 @@ h4 { font-size: var(--fs-h4); line-height: 1.2; }
   text-transform: uppercase;
   color: var(--brown-muted);
 }
-.eyebrow::before {
-  content: '';
-  width: 2.4em;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
 .eyebrow--center { justify-content: center; }
-.eyebrow--plain::before { display: none; }
 .lead { font-size: var(--fs-lead); line-height: 1.65; color: var(--brown-soft); }
 .muted { color: var(--brown-muted); }
 .text-center { text-align: center; }
@@ -299,7 +290,6 @@ h4 { font-size: var(--fs-h4); line-height: 1.2; }
   display: flex; align-items: center; justify-content: center; gap: 1rem;
   color: var(--gold);
 }
-.divider-ornament::before, .divider-ornament::after { content: ''; width: 64px; height: 1px; background: currentColor; opacity: 0.6; }
 
 /* Scroll-animaties (alleen actief wanneer JS draait) */
 html.js .reveal {
@@ -315,8 +305,18 @@ html.js .reveal--scale { transform: scale(0.96); }
 /* ---------- Grote monitoren & ultrawide: (bijna) de volle breedte benutten ---------- */
 @media (min-width: 2000px) {
   :root { --max: 2900px; --max-narrow: 1640px; --max-text: 920px; }
-  html { font-size: clamp(16px, 0.52vw, 21px); }
+  html { font-size: clamp(16px, 0.48vw, 19px); }
 }
 @media (min-width: 3000px) {
   :root { --max: 3200px; --max-narrow: 2000px; }
+}
+
+/* ---------- Lijniconen die zichzelf tekenen (svg.draw, zie main.js) ----------
+   De paden in de sprite hebben pathLength="1"; stroke-dash* erft door naar <use>. */
+html.js svg.draw { stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; }
+html.js svg.draw.is-drawn { animation: icon-draw 3.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--reveal-delay, 0s) + 0.2s) forwards; }
+html.js svg.draw.is-done { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+@keyframes icon-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html.js svg.draw { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
 }

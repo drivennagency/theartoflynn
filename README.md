@@ -1,4 +1,4 @@
-# The Art of Lynn – website
+# The Art of Lynn: website
 
 Website voor **The Art of Lynn**, make-up artist Lynn van Wijk ('s-Gravenzande).
 Puur HTML + CSS + vanilla JavaScript: geen installatie en geen buildstap. Tweetalig (NL/EN), met
@@ -22,15 +22,17 @@ Sveltia CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheer
 ├── betaling-annulering.html      Aanbetaling & annuleringsvoorwaarden
 ├── privacyverklaring.html        (noindex)
 ├── 404.html
+├── en/                           Engelse versie (eigen URL's voor SEO): index, about, services/…,
+│                                 portfolio, prices, contact, terms, payment-cancellation, privacy, 404
 ├── components/
-│   ├── header.html               Header + hamburgermenu (via fetch() geladen)
-│   └── footer.html               Afsluitende CTA + footer + WhatsApp-knop
+│   ├── header.html / header.en.html   Header: desktopnavigatie (vanaf 1100px) + hamburgermenu (mobiel/tablet)
+│   └── footer.html / footer.en.html   Afsluitende CTA + footer + WhatsApp-knop
 ├── assets/
 │   ├── css/  base.css · layout.css · components.css · pages.css
 │   ├── js/   main.js · silk-3d.js · portfolio.js · prices.js · contact-form.js
-│   ├── lang/ nl.json · en.json   Vertalingen
+│   ├── lang/ nl.json · en.json   Teksten die JavaScript maakt (portfolio, formulier, WhatsApp)
 │   ├── fonts/                    Zelf gehoste lettertypen (geen Google Fonts → AVG-vriendelijk)
-│   ├── icons/sprite.svg          Alle iconen
+│   ├── icons/sprite.svg          Alle iconen (lijniconen die zichzelf tekenen: class="draw")
 │   └── images/                   Logo's, favicon, og-image, satijn-texturen
 ├── content/                      ← beheerd via het CMS
 │   ├── portfolio.json
@@ -72,13 +74,17 @@ Ga naar `https://<domein>/admin/`.
 
 Geüploade foto's worden automatisch verkleind tot maximaal 2000 px en omgezet naar WebP.
 
-## Vertalingen (NL / EN)
+## Tweetalig (NL / EN) en SEO
 
-- De Nederlandse tekst staat in de HTML. Elementen met `data-i18n="sleutel"` krijgen de Engelse tekst uit `assets/lang/en.json`.
-- `data-i18n-html` wordt gebruikt voor tekst met opmaak en `data-i18n-attr="aria-label:sleutel"` voor attributen.
-- Teksten die door JavaScript worden gemaakt (portfolio, formulier, WhatsApp) staan onder `ui.*` in `nl.json` en `en.json`.
-- De taalkeuze wordt onthouden in de browser (localStorage).
-- Pas je een Nederlandse tekst aan? Werk dan ook de bijbehorende sleutel in `en.json` bij.
+- Elke pagina bestaat in twee talen, elk met een eigen URL: Nederlands op `/…` en Engels op `/en/…`.
+  Zo kan Google beide talen apart vinden.
+- Elke pagina heeft `hreflang`-links naar de andere taal, een eigen canonical, Open Graph-tags en
+  structured data (JSON-LD: bedrijf, diensten, FAQ, kruimelpad). `sitemap.xml` noemt beide talen.
+- De NL/EN-knop in de header gaat naar dezelfde pagina in de andere taal.
+- Pas je een tekst aan? Doe dat dan in de Nederlandse én in de Engelse pagina (bijvoorbeeld `over-mij.html` en `en/about.html`).
+- Teksten die JavaScript maakt (portfolio, formulier, WhatsApp-berichten) staan in `assets/lang/nl.json` en `en.json`.
+- Prijzen staan ook als gewone tekst in de HTML, zodat zoekmachines ze lezen. Na laden haalt de site de actuele prijzen uit `content/prijzen.json` (CMS).
+  Wijzig je prijzen in het CMS? Dan staan ze meteen goed voor bezoekers. Bij een volgende update van de site wordt ook de statische tekst bijgewerkt.
 
 ## Contactformulier (Formspree)
 
@@ -97,4 +103,4 @@ Nummer +31 6 28 24 54 10, met een klaargezet bericht per taal. Op servicepagina'
 - [ ] Instagram-account `@theartoflynn` aanmaken (de link staat al klaar)
 - [ ] Prijzen definitief maken (CMS → Prijslijst)
 - [ ] Algemene voorwaarden, annuleringsvoorwaarden en privacyverklaring laten nalezen. Dit zijn zorgvuldige voorstellen, geen juridisch advies.
-- [ ] Na livegang: Google Search Console + Google Bedrijfsprofiel aanmaken en de sitemap indienen
+- [ ] Na livegang: Google Search Console + Google Bedrijfsprofiel aanmaken en de sitemap indienen (beide talen staan erin)

@@ -37,7 +37,7 @@
     var a = Number(item.duration_min) || 0, b = Number(item.duration_max) || 0;
     if (!a) return '';
     var unitH = lang() === 'en' ? (b || a) === 60 ? 'hr' : 'hrs' : 'uur';
-    if (b && b !== a) return '± ' + hours(a) + ' – ' + hours(b) + ' ' + unitH;
+    if (b && b !== a) return '± ' + hours(a) + (lang() === 'en' ? ' to ' : ' tot ') + hours(b) + ' ' + unitH;
     if (a < 60) return '± ' + a + ' min';
     return '± ' + hours(a) + ' ' + unitH;
   }
@@ -54,7 +54,7 @@
 
   function catHtml(cat, dark, withLink) {
     var html = '<article class="price-cat' + (dark ? ' price-cat--dark' : '') + ' reveal" id="prijs-' + esc(cat.id) + '">' +
-      '<header class="price-cat__head"><h3>' + esc(L(cat, 'title')) + '</h3>' + (L(cat, 'text') ? '<p>' + esc(L(cat, 'text')) + '</p>' : '') + '</header>' +
+      '<header class="price-cat__head"><' + (withLink ? 'h2' : 'h3') + '>' + esc(L(cat, 'title')) + '</' + (withLink ? 'h2' : 'h3') + '>' + (L(cat, 'text') ? '<p>' + esc(L(cat, 'text')) + '</p>' : '') + '</header>' +
       '<ul class="price-list" role="list">';
     (cat.items || []).forEach(function (item) {
       var dur = duration(item), note = L(item, 'note');
@@ -69,7 +69,7 @@
     });
     html += '</ul>';
     if (withLink && cat.link) {
-      html += '<a class="link-arrow" href="' + esc(cat.link) + '"><span>' + esc(t('ui.price.more')) + '</span><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow"/></svg></a>';
+      html += '<a class="link-arrow" href="' + esc(window.TAOL.link(cat.link)) + '"><span>' + esc(t('ui.price.more')) + '</span><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow"/></svg></a>';
     }
     return html + '</article>';
   }

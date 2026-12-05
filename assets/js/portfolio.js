@@ -112,7 +112,7 @@
     var html = '<div class="fade-slider" data-slider>';
     imgs.forEach(function (src, n) {
       html += '<img class="fade-slider__slide' + (n === 0 ? ' is-active' : '') + '" src="' + esc(src) + '" alt="' +
-        esc(title + (lookLabel ? ' – ' + lookLabel : '') + (imgs.length > 1 ? ' (' + (n + 1) + '/' + imgs.length + ')' : '')) +
+        esc(title + (lookLabel ? ', ' + lookLabel : '') + (imgs.length > 1 ? ' (' + (n + 1) + '/' + imgs.length + ')' : '')) +
         '" width="1200" height="1200" loading="' + (eager && n === 0 ? 'eager' : 'lazy') + '" decoding="async">';
     });
     if (imgs.length > 1) {
@@ -218,7 +218,7 @@
       dialog.addEventListener('close', function () { document.body.classList.remove('dialog-open'); });
     }
     var svc = servicesOf(p)[0] || '';
-    var contactHref = '/contact.html?service=' + encodeURIComponent(svc) + (p.look ? '&look=' + encodeURIComponent(p.look) : '');
+    var contactHref = window.TAOL.link('/contact.html') + '?service=' + encodeURIComponent(svc) + (p.look ? '&look=' + encodeURIComponent(p.look) : '');
     var date = p.date ? new Date(p.date) : null;
     var dateStr = date && !isNaN(date) ? date.toLocaleDateString(lang() === 'en' ? 'en-GB' : 'nl-NL', { month: 'long', year: 'numeric' }) : '';
     dialog.innerHTML =
@@ -287,7 +287,7 @@
       if (!html) {
         html = '<div class="empty-state reveal"><svg class="usp__icon" aria-hidden="true"><use href="' + SPRITE + 'i-sparkle"/></svg>' +
           '<h3>' + esc(t(projects.length ? 'ui.pf.emptyFilter' : 'ui.pf.empty')) + '</h3><p>' + esc(t(projects.length ? 'ui.pf.emptyFilterText' : 'ui.pf.emptyText')) + '</p>' +
-          '<div class="btn-row btn-row--center"><a class="btn" href="/contact.html">' + esc(t('ui.cta.book')) + '</a>' +
+          '<div class="btn-row btn-row--center"><a class="btn" href="' + window.TAOL.link('/contact.html') + '">' + esc(t('ui.cta.book')) + '</a>' +
           (projects.length ? '<button class="btn btn--outline" type="button" data-reset>' + esc(t('ui.pf.reset')) + '</button>' : '') + '</div></div>';
       }
       rowsEl.innerHTML = html;

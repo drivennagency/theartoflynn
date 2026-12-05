@@ -1,8 +1,10 @@
 /* ==========================================================================
    The Art of Lynn — main.js
    - Laadt header & footer (components/) via fetch()
-   - Taalwissel NL/EN (assets/lang/*.json), onthouden in localStorage
-   - Header wit → bruin bij scrollen, hamburgermenu (Escape sluit)
+   - Taal volgt de URL (/en/… = Engels); teksten voor JS uit assets/lang/*.json
+   - Header wit → bruin bij scrollen, desktopnavigatie met dropdown,
+     hamburgermenu op mobiel/tablet (Escape sluit)
+   - Iconen die zichzelf tekenen zodra ze in beeld komen (svg.draw)
    - WhatsApp-links met klaargezet bericht, scroll-animaties, 3D-tilt
    - Foto's van Lynn uit content/fotos.json (beheerd via Sveltia CMS)
    ========================================================================== */
@@ -12,19 +14,36 @@
   var LANG_KEY = 'taol-lang';
   var WA_NUMBER = '31628245410';
   var dicts = {};
-  var origText = new WeakMap();
-  var origHtml = new WeakMap();
-  var origAttr = new WeakMap();
   var readyCallbacks = [];
   var isReady = false;
-  var origTitle = document.title;
-  var metaDesc = document.querySelector('meta[name="description"]');
-  var origDesc = metaDesc ? metaDesc.getAttribute('content') : '';
 
-  function getStoredLang() {
-    try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'nl'; } catch (e) { return 'nl'; }
+  // De taal volgt de URL: /en/… is Engels, al het andere Nederlands (SEO: elke taal een eigen pagina)
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'nl';
+  var SUFFIX = lang === 'en' ? '.en' : '';
+
+  // NL-pad → EN-pad (zelfde tabel als de generator)
+  var PATHS = {
+    '/': '/en/', '/index.html': '/en/',
+    '/over-mij.html': '/en/about.html',
+    '/services.html': '/en/services.html',
+    '/services/bruidsmake-up.html': '/en/services/bridal-makeup.html',
+    '/services/fotoshoot-make-up.html': '/en/services/photoshoot-makeup.html',
+    '/services/evenementen-feesten.html': '/en/services/events-parties.html',
+    '/services/babyshower-make-up.html': '/en/services/baby-shower-makeup.html',
+    '/portfolio.html': '/en/portfolio.html',
+    '/prijslijst.html': '/en/prices.html',
+    '/contact.html': '/en/contact.html',
+    '/algemene-voorwaarden.html': '/en/terms.html',
+    '/betaling-annulering.html': '/en/payment-cancellation.html',
+    '/privacyverklaring.html': '/en/privacy.html'
+  };
+
+  /** Interne link in de huidige taal: TAOL.link('/contact.html?x=1') → '/en/contact.html?x=1' */
+  function link(href) {
+    if (lang !== 'en' || !href || href.charAt(0) !== '/') return href;
+    var m = href.match(/^([^?#]*)(.*)$/);
+    return (PATHS[m[1]] || m[1]) + m[2];
   }
-  var lang = getStoredLang();
 
   function loadDict(l) {
     if (dicts[l]) return Promise.resolve(dicts[l]);
@@ -41,51 +60,16 @@
     return s;
   }
 
-  /** Pas vertalingen toe op alle elementen met data-i18n / data-i18n-html / data-i18n-attr. */
-  function applyI18n(root) {
-    root = root || document;
-    var en = lang === 'en' ? (dicts.en || {}) : null;
-
-    root.querySelectorAll('[data-i18n]').forEach(function (el) {
-      if (!origText.has(el)) origText.set(el, el.textContent);
-      var k = el.getAttribute('data-i18n');
-      el.textContent = en && en[k] != null ? en[k] : origText.get(el);
-    });
-    root.querySelectorAll('[data-i18n-html]').forEach(function (el) {
-      if (!origHtml.has(el)) origHtml.set(el, el.innerHTML);
-      var k = el.getAttribute('data-i18n-html');
-      el.innerHTML = en && en[k] != null ? en[k] : origHtml.get(el);
-    });
-    root.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
-      if (!origAttr.has(el)) origAttr.set(el, {});
-      var store = origAttr.get(el);
-      el.getAttribute('data-i18n-attr').split('|').forEach(function (pair) {
-        var parts = pair.split(':');
-        var attr = parts[0], k = parts[1];
-        if (!(attr in store)) store[attr] = el.getAttribute(attr);
-        el.setAttribute(attr, en && en[k] != null ? en[k] : store[attr]);
-      });
-    });
-
-    if (root === document) {
-      var page = document.body.getAttribute('data-page');
-      document.documentElement.lang = lang;
-      if (en && en['meta.' + page + '.title']) document.title = en['meta.' + page + '.title'];
-      else document.title = origTitle;
-      if (metaDesc) metaDesc.setAttribute('content', en && en['meta.' + page + '.description'] ? en['meta.' + page + '.description'] : origDesc);
-    }
+  /** Taal wisselen = naar de vertaalde versie van deze pagina gaan. */
+  function alternateUrl(l) {
+    var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
+    var url = alt ? alt.getAttribute('href') : (l === 'en' ? '/en/' : '/');
+    try { var u = new URL(url, location.href); url = u.pathname; } catch (e) { /* oude browser */ }
+    return url + location.search + location.hash;
   }
-
   function setLang(l) {
-    if (l === lang) return;
-    lang = l;
     try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* privémodus */ }
-    loadDict(l).then(function () {
-      applyI18n(document);
-      updateLangUi();
-      buildWhatsAppLinks();
-      document.dispatchEvent(new CustomEvent('taol:langchange', { detail: { lang: l } }));
-    });
+    if (l !== lang) location.href = alternateUrl(l);
   }
 
   /* ---------------------------------------------------------------- includes */
@@ -150,7 +134,10 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { closeMenu(); toggle.focus(); }
     });
-    mobileMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMenu); });
+    mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    var desktopMq = window.matchMedia('(min-width: 1100px)');
+    var onMq = function () { if (desktopMq.matches) closeMenu(); };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onMq); else desktopMq.addListener(onMq);
 
     // Services-submenu (uitklapbaar)
     mobileMenu.querySelectorAll('.menu-sub-toggle').forEach(function (btn) {
@@ -184,7 +171,12 @@
         btn.setAttribute('aria-expanded', String(open));
       });
       wrap.querySelectorAll('.lang-option').forEach(function (opt) {
-        opt.addEventListener('click', function () { setLang(opt.getAttribute('data-lang')); close(); btn.focus(); });
+        var l = opt.getAttribute('data-lang');
+        opt.setAttribute('href', alternateUrl(l));
+        opt.addEventListener('click', function () {
+          try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* privémodus */ }
+          close();
+        });
       });
       document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -194,9 +186,56 @@
 
   /* --------------------------------------------------------- actieve pagina */
   function markActiveNav() {
-    var page = document.body.getAttribute('data-page');
+    var page = document.body.getAttribute('data-page') || '';
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === page) a.setAttribute('aria-current', 'page');
+    });
+    if (page.indexOf('services') === 0) {
+      document.querySelectorAll('.desktop-nav .has-dropdown').forEach(function (li) { li.classList.add('is-current'); });
+    }
+  }
+
+  /* -------------------------------------------- desktopnavigatie (dropdown) */
+  function initDesktopNav() {
+    document.querySelectorAll('.desktop-nav .has-dropdown').forEach(function (li) {
+      var btn = li.querySelector('.dropdown-toggle');
+      if (!btn) return;
+      function set(open) { li.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        // Met de muis is het menu al open door hover: dan open laten
+        if (e.detail > 0 && li.matches(':hover')) { set(true); return; }
+        set(!li.classList.contains('is-open'));
+      });
+      li.addEventListener('mouseenter', function () { set(true); });
+      li.addEventListener('mouseleave', function () { set(false); });
+      li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) set(false); });
+      document.addEventListener('click', function (e) { if (!li.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && li.classList.contains('is-open')) { set(false); btn.focus(); }
+      });
+    });
+  }
+
+  /* ------------------------------------- iconen die zichzelf tekenen in beeld */
+  var drawObserver = null;
+  function observeDraw(root) {
+    var icons = (root || document).querySelectorAll('svg.draw:not(.is-drawn)');
+    if (!icons.length) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      icons.forEach(function (el) { el.classList.add('is-drawn'); });
+      return;
+    }
+    if (!drawObserver) {
+      drawObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-drawn'); drawObserver.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.4 });
+    }
+    icons.forEach(function (el) {
+      el.addEventListener('animationend', function () { el.classList.add('is-done'); }, { once: true });
+      drawObserver.observe(el);
     });
   }
 
@@ -285,8 +324,9 @@
     t: t,
     get lang() { return lang; },
     setLang: setLang,
-    applyI18n: applyI18n,
+    link: link,
     observeReveal: observeReveal,
+    observeDraw: observeDraw,
     initTilt: initTilt,
     onReady: onReady
   };
@@ -294,25 +334,25 @@
   /* -------------------------------------------------------------------- init */
   function init() {
     var jobs = [
-      include('header-placeholder', '/components/header.html'),
-      include('footer-placeholder', '/components/footer.html'),
+      include('header-placeholder', '/components/header' + SUFFIX + '.html'),
+      include('footer-placeholder', '/components/footer' + SUFFIX + '.html'),
       loadDict('nl')
     ];
     if (lang === 'en') jobs.push(loadDict('en'));
 
     Promise.all(jobs).then(function () {
-      if (lang === 'en') applyI18n(document);
       initHeader();
       initMenu();
+      initDesktopNav();
       initLangSwitch();
       markActiveNav();
       buildWhatsAppLinks();
       setYear();
       observeReveal(document);
+      observeDraw(document);
       initTilt(document);
       loadLynnPhotos();
       if (window.TAOLSilk) window.TAOLSilk.init();
-      document.documentElement.classList.remove('lang-pending');
       isReady = true;
       readyCallbacks.splice(0).forEach(function (fn) { fn(); });
       document.dispatchEvent(new CustomEvent('taol:ready', { detail: { lang: lang } }));

@@ -80,7 +80,90 @@ main { display: block; }
 .header-wa:hover { background: rgba(56, 49, 43, 0.08); }
 .site-header.is-scrolled .header-wa { color: var(--white); }
 .site-header.is-scrolled .header-wa:hover { background: rgba(255, 255, 255, 0.1); }
-@media (min-width: 1200px) { .header-wa { display: inline-flex; } }
+@media (min-width: 768px) and (max-width: 1099px) { .header-wa { display: inline-flex; } }
+
+/* ---------- Desktopnavigatie (vanaf 1100px; daaronder alleen het hamburgermenu) ---------- */
+.desktop-nav { display: none; }
+@media (min-width: 1100px) {
+  .desktop-nav { display: block; margin-inline: auto; }
+  .menu-toggle, .mobile-menu { display: none !important; }
+  .header-wa { display: none; }
+}
+@media (min-width: 1440px) { .header-wa { display: inline-flex; } }
+.desktop-nav > ul { display: flex; align-items: center; gap: clamp(0.2rem, 1vw, 1.1rem); margin: 0; padding: 0; list-style: none; }
+.desktop-nav > ul > li { position: relative; display: flex; align-items: center; }
+.desktop-nav > ul > li > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown);
+  transition: color var(--t) var(--ease);
+}
+.desktop-nav > ul > li > a::after {
+  content: '';
+  position: absolute;
+  left: 0.7rem; right: 0.7rem; bottom: 8px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t) var(--ease);
+}
+.desktop-nav > ul > li > a:hover::after,
+.desktop-nav > ul > li > a[aria-current='page']::after,
+.desktop-nav .has-dropdown.is-current > a::after { transform: scaleX(1); }
+.site-header.is-scrolled .desktop-nav > ul > li > a { color: var(--white); }
+.site-header.is-scrolled .desktop-nav > ul > li > a::after { background: var(--gold-light); }
+.has-dropdown > a { padding-right: 0.15rem !important; }
+.has-dropdown > a::after { right: 0.15rem !important; }
+.dropdown-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 44px;
+  color: var(--brown);
+  transition: color var(--t) var(--ease);
+}
+.dropdown-toggle svg { width: 10px; height: 10px; transition: transform var(--t-fast) var(--ease); }
+.site-header.is-scrolled .dropdown-toggle { color: var(--white); }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  min-width: 280px;
+  padding: 0.6rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), visibility var(--t-fast);
+}
+.nav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hover-brug */
+.has-dropdown:hover .nav-dropdown,
+.has-dropdown:focus-within .nav-dropdown,
+.has-dropdown.is-open .nav-dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.has-dropdown:hover .dropdown-toggle svg,
+.has-dropdown.is-open .dropdown-toggle svg { transform: rotate(180deg); }
+.nav-dropdown ul { margin: 0; padding: 0; list-style: none; }
+.nav-dropdown a {
+  display: flex; align-items: center; gap: 0.9rem;
+  min-height: 48px;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--f-display);
+  font-size: 1.02rem;
+  color: var(--brown);
+  border-radius: 8px;
+  transition: background-color var(--t-fast);
+}
+.nav-dropdown a svg { width: 22px; height: 22px; flex: none; color: var(--gold); }
+.nav-dropdown a:hover, .nav-dropdown a[aria-current='page'] { background: var(--beige-light); }
 
 /* ---------- Taalkeuze NL / EN ---------- */
 .lang-switch { position: relative; }
@@ -138,7 +221,7 @@ main { display: block; }
 .lang-option:hover { background: var(--beige-light); }
 .lang-option[aria-current='true'] { background: var(--beige); }
 
-/* ---------- Hamburger (altijd zichtbaar, rechtsboven) ---------- */
+/* ---------- Hamburger (mobiel en tablet, rechtsboven) ---------- */
 .menu-toggle {
   position: relative;
   z-index: 115;
@@ -223,7 +306,7 @@ body.menu-open .header-cta, body.menu-open .header-wa { visibility: hidden; }
   min-height: 56px;
   padding: clamp(0.5rem, 1.4vh, 1rem) 0;
   font-family: var(--f-display);
-  font-size: clamp(1.6rem, min(1.2rem + 3vw, 6.2vh), 4.4rem);
+  font-size: clamp(1.5rem, min(1.1rem + 2.6vw, 5.6vh), 3.6rem);
   line-height: 1.05;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -276,9 +359,7 @@ body.menu-open .header-cta, body.menu-open .header-wa { visibility: hidden; }
   color: rgba(255, 255, 255, 0.82);
   transition: color var(--t-fast), transform var(--t) var(--ease);
 }
-.menu-sub a::before { content: ''; width: 18px; height: 1px; background: var(--gold-light); transition: width var(--t) var(--ease); }
 .menu-sub a:hover, .menu-sub a[aria-current='page'] { color: var(--white); transform: translateX(6px); }
-.menu-sub a:hover::before { width: 30px; }
 
 .menu-aside { display: grid; gap: 1.6rem; align-content: center; }
 .menu-visual {

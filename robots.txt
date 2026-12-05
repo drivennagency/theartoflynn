@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /privacyverklaring.html
 
 # AI-zoekmachines toestaan (voor citaties in ChatGPT, Perplexity, Google AI)
 User-agent: GPTBot

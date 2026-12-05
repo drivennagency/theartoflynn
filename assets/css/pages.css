@@ -76,7 +76,7 @@ html.js .hero [data-hero-in='4'] { animation-delay: 0.6s; }
 html.js .hero [data-hero-in='5'] { animation-delay: 0.75s; }
 
 /* ---------- Intro / statement ---------- */
-.statement { font-family: var(--f-display); font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.6rem); line-height: 1.2; text-wrap: balance; }
+.statement { font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.8vw, 3rem); line-height: 1.2; text-wrap: balance; }
 .statement .script { color: var(--gold); }
 
 /* ---------- Prijs-teaser ---------- */
@@ -87,7 +87,7 @@ html.js .hero [data-hero-in='5'] { animation-delay: 0.75s; }
 .price-teaser a:hover { background: var(--brown); color: var(--white); }
 .price-teaser small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brown-muted); transition: color var(--t); }
 .price-teaser a:hover small { color: var(--gold-light); }
-.price-teaser strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.6rem); line-height: 1.1; }
+.price-teaser strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 3rem); line-height: 1.1; }
 .price-teaser span { font-size: 0.95rem; }
 
 /* ---------- Over mij ---------- */

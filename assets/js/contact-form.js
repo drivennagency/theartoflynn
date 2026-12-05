@@ -117,7 +117,7 @@
 
       var fd = new FormData(form);
       var svcLabel = select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : '';
-      fd.set('_subject', 'Nieuwe aanvraag via website – ' + svcLabel + ' – ' + fd.get('voornaam') + ' ' + fd.get('achternaam'));
+      fd.set('_subject', 'Nieuwe aanvraag via website: ' + svcLabel + ', ' + fd.get('voornaam') + ' ' + fd.get('achternaam'));
       fd.set('taal', window.TAOL.lang.toUpperCase());
       fd.set('service', svcLabel + (fd.get('service_anders') ? ': ' + fd.get('service_anders') : ''));
       fd.delete('service_anders');
