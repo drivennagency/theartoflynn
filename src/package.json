@@ -1,0 +1,12 @@
+{
+  "name": "theartoflynn-3d",
+  "private": true,
+  "description": "Bouwt assets/js/scene-3d.js (three.js-scènes). Alleen nodig als je src/scene-3d.js aanpast; de website zelf heeft geen buildstap.",
+  "scripts": {
+    "build": "esbuild scene-3d.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --banner:js=\"/*! The Art of Lynn 3D | three.js r186 (c) 2010-2025 three.js authors, MIT License */\" --outfile=../assets/js/scene-3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.186.0"
+  }
+}

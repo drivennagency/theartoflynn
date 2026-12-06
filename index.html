@@ -31,8 +31,8 @@
   <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
@@ -40,7 +40,7 @@
 
   <script>document.documentElement.classList.add('js');</script>
   <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/silk-3d.js" defer></script>
+
   <script src="/assets/js/portfolio.js" defer></script>
   <script src="/assets/js/prices.js" defer></script>
 </head>
@@ -50,17 +50,17 @@
 
   <main id="main">
 
-<!-- HERO — live 3D satijn (assets/js/silk-3d.js) -->
-<section class="hero framed" aria-labelledby="hero-title">
-  <canvas class="silk-canvas" data-silk="dark" data-seed="1.3" aria-hidden="true"></canvas>
+<!-- HERO: three.js-scène met parels, gouden ring en satijnen lint (assets/js/scene-3d.js) -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="scene-3d" data-scene="hero" data-anchor=".hero__visual" data-seed="1.3" aria-hidden="true"></canvas>
   <div class="container hero__grid">
     <div>
       <p class="eyebrow" data-hero-in="1">Make-up artist · op locatie in het Westland</p>
       <h1 class="display" id="hero-title" data-hero-in="2">Make-up die jouw <span class="script">schoonheid</span> laat stralen</h1>
       <p class="lead" data-hero-in="3">Gecertificeerd make-up artist voor bruiloften, fotoshoots, feesten en babyshowers. Ik kom naar je toe en creëer een look die écht bij jou past, zodat jij alleen nog maar hoeft te genieten.</p>
       <div class="btn-row" data-hero-in="4">
-        <a class="btn btn--light" href="/contact.html"><span>Plan je vrijblijvende afspraak</span></a>
-        <a class="btn btn--outline-light" href="/portfolio.html"><span>Bekijk mijn portfolio</span></a>
+        <a class="btn" href="/contact.html"><span>Plan je vrijblijvende afspraak</span></a>
+        <a class="btn btn--outline" href="/portfolio.html"><span>Bekijk mijn portfolio</span></a>
       </div>
       <ul class="hero__trust" data-hero-in="5">
         <li><svg class="draw" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-award"/></svg><span>Gecertificeerd</span></li>
@@ -105,7 +105,7 @@
 </section>
 
 <!-- SERVICES -->
-<section class="section section--dark framed" aria-labelledby="services-title">
+<section class="section section--sand framed" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head section-head--split">
       <div>
@@ -119,7 +119,7 @@
     </div>
     <div class="service-grid">
       <article class="service-card reveal" data-tilt style="--reveal-delay:0.00s">
-        <div class="service-card__bg"><img data-service-cover="bruiloft" src="/assets/images/textures/silk-dark-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="service-card__bg"><img data-service-cover="bruiloft" src="/assets/images/textures/silk-light-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
         <span class="service-card__num">01</span>
         <h3>Bruidsmake-up</h3>
         <p>Een tijdloze, langhoudende look voor de mooiste dag van je leven. Inclusief proefsessie en op locatie.</p>
@@ -127,7 +127,7 @@
         <a class="cover" href="/services/bruidsmake-up.html" aria-label="Bruidsmake-up: ontdek meer"></a>
       </article>
       <article class="service-card reveal" data-tilt style="--reveal-delay:0.08s">
-        <div class="service-card__bg"><img data-service-cover="fotoshoot" src="/assets/images/textures/silk-dark-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="service-card__bg"><img data-service-cover="fotoshoot" src="/assets/images/textures/silk-light-3.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
         <span class="service-card__num">02</span>
         <h3>Fotoshoot make-up</h3>
         <p>Camera-proof make-up die perfect uitkomt op de foto. Voor portret, zakelijk, branding of creatief.</p>
@@ -135,7 +135,7 @@
         <a class="cover" href="/services/fotoshoot-make-up.html" aria-label="Fotoshoot make-up: ontdek meer"></a>
       </article>
       <article class="service-card reveal" data-tilt style="--reveal-delay:0.16s">
-        <div class="service-card__bg"><img data-service-cover="evenement" src="/assets/images/textures/silk-dark-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="service-card__bg"><img data-service-cover="evenement" src="/assets/images/textures/silk-light-1.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
         <span class="service-card__num">03</span>
         <h3>Evenementen &amp; feesten</h3>
         <p>Van galabal tot verjaardag of avondje uit: een look die de hele avond blijft stralen.</p>
@@ -143,7 +143,7 @@
         <a class="cover" href="/services/evenementen-feesten.html" aria-label="Evenementen &amp; feesten: ontdek meer"></a>
       </article>
       <article class="service-card reveal" data-tilt style="--reveal-delay:0.24s">
-        <div class="service-card__bg"><img data-service-cover="babyshower" src="/assets/images/textures/silk-dark-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
+        <div class="service-card__bg"><img data-service-cover="babyshower" src="/assets/images/textures/silk-light-2.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></div>
         <span class="service-card__num">04</span>
         <h3>Babyshower make-up</h3>
         <p>Een zachte glow voor de aanstaande moeder, met huidvriendelijke producten. Ook voor de gasten.</p>
@@ -220,7 +220,7 @@
 </section>
 
 <!-- QUOTE -->
-<section class="section section--deep" aria-label="Quote">
+<section class="section section--sand" aria-label="Quote">
   <div class="container quote reveal">
     <blockquote>“Als jij in de spiegel kijkt en jezelf écht ziet stralen, dan is mijn werk geslaagd.”</blockquote>
     <cite>Lynn van Wijk</cite>

@@ -112,7 +112,6 @@
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', t('ui.menu.close'));
       if (whatsappFloat) whatsappFloat.style.display = 'none';
-      if (window.TAOLSilk) window.TAOLSilk.init();
       var first = mobileMenu.querySelector('a');
       if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 350);
     }
@@ -313,6 +312,19 @@
       .catch(function () { /* geen foto's: elegante placeholder blijft zichtbaar */ });
   }
 
+  /* ------------------------------------------- 3D-scènes (three.js, lazy) */
+  function load3D() {
+    if (!document.querySelector('canvas.scene-3d')) return;
+    var go = function () {
+      if (window.TAOL3D) { window.TAOL3D.init(document); return; }
+      var s = document.createElement('script');
+      s.src = '/assets/js/scene-3d.js';
+      s.async = true;
+      document.head.appendChild(s);
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
+  }
+
   /* -------------------------------------------------------------- overige */
   function setYear() {
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -352,7 +364,7 @@
       observeDraw(document);
       initTilt(document);
       loadLynnPhotos();
-      if (window.TAOLSilk) window.TAOLSilk.init();
+      load3D();
       isReady = true;
       readyCallbacks.splice(0).forEach(function (fn) { fn(); });
       document.dispatchEvent(new CustomEvent('taol:ready', { detail: { lang: lang } }));

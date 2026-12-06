@@ -29,9 +29,9 @@ Sveltia CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheer
 │   └── footer.html / footer.en.html   Afsluitende CTA + footer + WhatsApp-knop
 ├── assets/
 │   ├── css/  base.css · layout.css · components.css · pages.css
-│   ├── js/   main.js · silk-3d.js · portfolio.js · prices.js · contact-form.js
+│   ├── js/   main.js · scene-3d.js (three.js, gebundeld) · portfolio.js · prices.js · contact-form.js
 │   ├── lang/ nl.json · en.json   Teksten die JavaScript maakt (portfolio, formulier, WhatsApp)
-│   ├── fonts/                    Zelf gehoste lettertypen (geen Google Fonts → AVG-vriendelijk)
+│   ├── fonts/                    Zelf gehost: Plus Jakarta Sans (koppen), Inter (tekst), Playfair Display italic (accent)
 │   ├── icons/sprite.svg          Alle iconen (lijniconen die zichzelf tekenen: class="draw")
 │   └── images/                   Logo's, favicon, og-image, satijn-texturen
 ├── content/                      ← beheerd via het CMS
@@ -40,6 +40,7 @@ Sveltia CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheer
 │   └── fotos.json
 ├── uploads/                      ← foto's die via het CMS worden geüpload
 ├── admin/                        Sveltia CMS (index.html + config.yml)
+├── src/                          Bron van de 3D-scènes (scene-3d.js) + bouwscript
 ├── sitemap.xml · robots.txt · llms.txt · site.webmanifest · favicon.ico
 └── netlify.toml
 ```
@@ -73,6 +74,14 @@ Ga naar `https://<domein>/admin/`.
 - **Prijslijst**: prijzen, duur, toelichting en "op aanvraag" per behandeling. De wijzigingen verschijnen op de prijslijst, de servicepagina's en de homepage.
 
 Geüploade foto's worden automatisch verkleind tot maximaal 2000 px en omgezet naar WebP.
+
+## 3D-scènes (three.js)
+
+- Op de homepage, in de paginakoppen en in de afsluitende call-to-action staan 3D-scènes: parels met parelmoerglans,
+  een gouden ring en een golvend satijnen lint. Ze reageren rustig op de muis en op scrollen.
+- `assets/js/scene-3d.js` wordt pas geladen als de pagina klaar is. Is een scène niet in beeld, dan pauzeert die.
+  Bij "minder beweging" (systeeminstelling) staat de scène stil, en zonder WebGL blijft de lichte achtergrond staan.
+- Aanpassen? Wijzig `src/scene-3d.js` en bouw opnieuw: `cd src && npm install && npm run build`. De website zelf heeft geen buildstap nodig.
 
 ## Tweetalig (NL / EN) en SEO
 

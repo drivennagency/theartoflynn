@@ -31,8 +31,8 @@
   <meta property="og:locale:alternate" content="nl_NL">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" href="/assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
@@ -40,7 +40,7 @@
 
   <script>document.documentElement.classList.add('js');</script>
   <script src="/assets/js/main.js" defer></script>
-  <script src="/assets/js/silk-3d.js" defer></script>
+
   <script src="/assets/js/portfolio.js" defer></script>
   <script src="/assets/js/prices.js" defer></script>
 </head>
@@ -51,13 +51,13 @@
   <main id="main">
 
 <section class="page-hero framed">
-  <canvas class="silk-canvas" data-silk="dark" data-seed="4.4" aria-hidden="true"></canvas>
+  <canvas class="scene-3d" data-scene="page" data-seed="4.4" aria-hidden="true"></canvas>
   <div class="container">
     <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/en/"><span>Home</span></a></li><li><span aria-current="page"><span>Services</span></span></li></ol></nav><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theartoflynn.nl/en/"}, {"@type": "ListItem", "position": 2, "name": "Services"}]}</script>
     <p class="eyebrow">Services</p>
     <h1 class="display">Make-up for every <span class="script">moment</span></h1>
     <p class="lead">Bridal make-up, photoshoot make-up, events &amp; parties and baby showers. Always on location, always tailored to you.</p>
-    <div class="btn-row"><a class="btn btn--light" href="/en/contact.html"><span>Plan your no-obligation appointment</span></a><a class="btn btn--outline-light" href="/en/prices.html"><span>View the price list</span></a></div>
+    <div class="btn-row"><a class="btn" href="/en/contact.html"><span>Plan your no-obligation appointment</span></a><a class="btn btn--outline" href="/en/prices.html"><span>View the price list</span></a></div>
   </div>
 </section>
 
@@ -80,7 +80,7 @@
       </div>
     </article>
     <article class="split service-block split--reverse" id="fotoshoot">
-      <div class="split__media reveal"><div class="photo-slot has-photo photo-slot--arch"><img data-service-cover="fotoshoot" src="/assets/images/textures/silk-dark-1.webp" alt="Photoshoot make-up" width="1200" height="1200" loading="lazy" decoding="async"></div></div>
+      <div class="split__media reveal"><div class="photo-slot has-photo photo-slot--arch"><img data-service-cover="fotoshoot" src="/assets/images/textures/silk-light-3.webp" alt="Photoshoot make-up" width="1200" height="1200" loading="lazy" decoding="async"></div></div>
       <div class="split__text reveal" style="--reveal-delay:.1s">
         <p class="eyebrow">02 · <span>Photoshoot make-up</span></p>
         <h2 class="display">Photoshoot make-up</h2>
@@ -94,7 +94,7 @@
       </div>
     </article>
     <article class="split service-block" id="evenement">
-      <div class="split__media reveal"><div class="photo-slot has-photo photo-slot--arch"><img data-service-cover="evenement" src="/assets/images/textures/silk-dark-2.webp" alt="Events &amp; parties" width="1200" height="1200" loading="lazy" decoding="async"></div></div>
+      <div class="split__media reveal"><div class="photo-slot has-photo photo-slot--arch"><img data-service-cover="evenement" src="/assets/images/textures/silk-light-1.webp" alt="Events &amp; parties" width="1200" height="1200" loading="lazy" decoding="async"></div></div>
       <div class="split__text reveal" style="--reveal-delay:.1s">
         <p class="eyebrow">03 · <span>Events &amp; parties</span></p>
         <h2 class="display">Events &amp; parties</h2>
@@ -125,14 +125,14 @@
   </div>
 </section>
 
-<section class="section section--dark framed" aria-labelledby="custom-title">
+<section class="section section--sand framed" aria-labelledby="custom-title">
   <div class="container container--narrow text-center reveal">
     <p class="eyebrow eyebrow--center">Bespoke</p>
     <h2 class="display" id="custom-title">Something else in <span class="script">mind</span>?</h2>
     <p class="lead" style="margin:0 auto 2.4rem;max-width:60ch">A creative look, a collaboration with a brand or photographer, or a group that wants to get ready together? Anything beyond the standard services is available on request. Tell me what you're looking for.</p>
     <div class="btn-row btn-row--center">
-      <a class="btn btn--light" href="/en/contact.html?service=anders"><span>Request a bespoke proposal</span></a>
-      <a class="btn btn--outline-light" href="https://wa.me/31628245410?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website%20and%20would%20love%20more%20information%20about%20a%20make-up%20appointment." data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-whatsapp"/></svg><span>Send a WhatsApp</span></a>
+      <a class="btn" href="/en/contact.html?service=anders"><span>Request a bespoke proposal</span></a>
+      <a class="btn btn--outline" href="https://wa.me/31628245410?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website%20and%20would%20love%20more%20information%20about%20a%20make-up%20appointment." data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-whatsapp"/></svg><span>Send a WhatsApp</span></a>
     </div>
   </div>
 </section>
