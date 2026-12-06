@@ -47,15 +47,15 @@
   --f-script: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  --fs-xs: 0.7rem;
-  --fs-sm: 0.84rem;
-  --fs-base: clamp(0.94rem, 0.9rem + 0.16vw, 1.04rem);
-  --fs-lead: clamp(1rem, 0.94rem + 0.32vw, 1.22rem);
-  --fs-h4: clamp(1.06rem, 1rem + 0.32vw, 1.3rem);
-  --fs-h3: clamp(1.18rem, 1.04rem + 0.65vw, 1.6rem);
-  --fs-h2: clamp(1.7rem, 1.28rem + 1.9vw, 3.3rem);
-  --fs-h1: clamp(2.15rem, 1.45rem + 3.4vw, 5.6rem);
-  --fs-mega: clamp(2.8rem, 1.4rem + 7vw, 10rem);
+  --fs-xs: 0.66rem;
+  --fs-sm: 0.8rem;
+  --fs-base: clamp(0.9rem, 0.87rem + 0.12vw, 0.98rem);
+  --fs-lead: clamp(0.92rem, 0.865rem + 0.294vw, 1.122rem);
+  --fs-h4: clamp(0.975rem, 0.92rem + 0.294vw, 1.196rem);
+  --fs-h3: clamp(1.003rem, 0.884rem + 0.552vw, 1.36rem);
+  --fs-h2: clamp(1.445rem, 1.088rem + 1.615vw, 2.805rem);
+  --fs-h1: clamp(1.827rem, 1.232rem + 2.89vw, 4.76rem);
+  --fs-mega: clamp(2.38rem, 1.19rem + 5.95vw, 8.5rem);
 
   /* Ruimte & maten */
   --gutter: clamp(1.25rem, 4vw, 4.5rem);
@@ -186,7 +186,7 @@ h4 { font-size: var(--fs-h4); line-height: 1.25; font-weight: 500; letter-spacin
   min-height: 50px;
   padding: 0.9em 1.9em;
   font-family: var(--f-body);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   line-height: 1.2;
@@ -289,7 +289,7 @@ html.js .reveal--scale { transform: scale(0.96); }
 /* ---------- Grote monitoren & ultrawide: (bijna) de volle breedte benutten ---------- */
 @media (min-width: 2000px) {
   :root { --max: 2900px; --max-narrow: 1640px; --max-text: 920px; }
-  html { font-size: clamp(16px, 0.48vw, 19px); }
+  html { font-size: clamp(16px, 0.44vw, 18px); }
 }
 @media (min-width: 3000px) {
   :root { --max: 3200px; --max-narrow: 2000px; }
