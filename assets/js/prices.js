@@ -62,14 +62,14 @@
         '<span class="price-item__price">' + priceHtml(item) + '</span>';
       if (dur || note) {
         html += '<span class="price-item__meta">' +
-          (dur ? '<span class="dur"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-clock"/></svg>' + esc(dur) + '</span>' : '') +
+          (dur ? '<span class="dur"><svg aria-hidden="true"><use href="' + window.TAOL.url('/assets/icons/sprite.svg') + '#i-clock"/></svg>' + esc(dur) + '</span>' : '') +
           (note ? '<span>' + esc(note) + '</span>' : '') + '</span>';
       }
       html += '</li>';
     });
     html += '</ul>';
     if (withLink && cat.link) {
-      html += '<a class="link-arrow" href="' + esc(window.TAOL.link(cat.link)) + '"><span>' + esc(t('ui.price.more')) + '</span><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow"/></svg></a>';
+      html += '<a class="link-arrow" href="' + esc(window.TAOL.link(cat.link)) + '"><span>' + esc(t('ui.price.more')) + '</span><svg aria-hidden="true"><use href="' + window.TAOL.url('/assets/icons/sprite.svg') + '#i-arrow"/></svg></a>';
     }
     return html + '</article>';
   }
@@ -101,7 +101,7 @@
 
   function init() {
     if (!document.querySelector('[data-prices], [data-price-from]')) return;
-    fetch('/content/prijzen.json', { cache: 'no-cache' })
+    fetch(window.TAOL.url('/content/prijzen.json'), { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (d) { data = d; render(); document.addEventListener('taol:langchange', render); })
       .catch(function () { /* statische fallback-tekst blijft staan */ });

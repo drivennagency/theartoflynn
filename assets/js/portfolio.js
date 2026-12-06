@@ -15,7 +15,7 @@
   var SERVICES = ['bruiloft', 'fotoshoot', 'evenement', 'babyshower'];
   var SLIDE_MS = 4200;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SPRITE = '/assets/icons/sprite.svg#';
+  var SPRITE = null; // gezet in init: pad hangt af van de pagina
   var projects = [];
 
   function T() { return window.TAOL; }
@@ -35,7 +35,7 @@
   }
   function images(p) {
     var list = Array.isArray(p.images) ? p.images : (p.images ? [p.images] : []);
-    return list.map(function (i) { return typeof i === 'string' ? i : (i && (i.image || i.src)); }).filter(Boolean);
+    return list.map(function (i) { return window.TAOL.url(typeof i === 'string' ? i : (i && (i.image || i.src))); }).filter(Boolean);
   }
   function servicesOf(p) { return Array.isArray(p.services) ? p.services : (p.services ? [p.services] : []); }
 
@@ -145,7 +145,7 @@
       '<h3>' + esc(title) + '</h3>' +
       (text ? '<p>' + esc(text) + '</p>' : '') +
       '<div class="project-card__foot">' +
-      (p.logo ? '<img class="project-card__logo" src="' + esc(p.logo) + '" alt="' + esc(p.client || t('ui.pf.logo')) + '" width="110" height="34" loading="lazy">' : '<span></span>') +
+      (p.logo ? '<img class="project-card__logo" src="' + esc(window.TAOL.url(p.logo)) + '" alt="' + esc(p.client || t('ui.pf.logo')) + '" width="110" height="34" loading="lazy">' : '<span></span>') +
       '<button class="project-card__open" type="button" data-open="' + idx + '">' + esc(t('ui.pf.view')) + icon('i-arrow') + '</button>' +
       '</div></div></article>';
   }
@@ -229,7 +229,7 @@
       '<h2>' + esc(field(p, 'title')) + '</h2>' +
       (dateStr || p.client ? '<p class="muted" style="margin:0;font-size:.85rem;letter-spacing:.08em">' + esc([p.client, dateStr].filter(Boolean).join(' · ')) + '</p>' : '') +
       (field(p, 'text') ? '<div class="project-dialog__text">' + esc(field(p, 'text')) + '</div>' : '') +
-      (p.logo ? '<img class="project-dialog__logo" src="' + esc(p.logo) + '" alt="' + esc(p.client || t('ui.pf.logo')) + '" loading="lazy" width="180" height="56">' : '') +
+      (p.logo ? '<img class="project-dialog__logo" src="' + esc(window.TAOL.url(p.logo)) + '" alt="' + esc(p.client || t('ui.pf.logo')) + '" loading="lazy" width="180" height="56">' : '') +
       '<div class="btn-row" style="margin-top:auto;padding-top:1rem">' +
       '<a class="btn" href="' + contactHref + '">' + esc(t('ui.pf.want')) + '</a>' +
       '<a class="btn btn--outline" data-wa-dialog href="#">' + icon('i-whatsapp') + 'WhatsApp</a>' +
@@ -336,10 +336,11 @@
 
   /* ---------------------------------------------------------------- init */
   function init() {
+    SPRITE = window.TAOL.url('/assets/icons/sprite.svg') + '#';
     var mounts = document.querySelectorAll('[data-portfolio]');
     var covers = document.querySelectorAll('img[data-service-cover]');
     if (!mounts.length && !covers.length) return;
-    fetch('/content/portfolio.json', { cache: 'no-cache' })
+    fetch(window.TAOL.url('/content/portfolio.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : { projects: [] }; })
       .catch(function () { return { projects: [] }; })
       .then(function (data) {

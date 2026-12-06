@@ -38,16 +38,32 @@
     '/privacyverklaring.html': '/en/privacy.html'
   };
 
-  /** Interne link in de huidige taal: TAOL.link('/contact.html?x=1') → '/en/contact.html?x=1' */
+  // Relatief pad naar de hoofdmap van de site ('', '../' of '../../'), gezet door de generator.
+  // Zo werkt de site ook in een submap, zoals op GitHub Pages.
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+
+  /** Pad vanaf de hoofdmap van de site: '/assets/x' → '../assets/x' (afhankelijk van de pagina). */
+  function url(p) {
+    if (!p || p.charAt(0) !== '/' || p.charAt(1) === '/') return p;
+    return (ROOT + p.slice(1)) || './';
+  }
+  /** Header/footer bevatten paden vanaf de hoofdmap: maak ze relatief voor deze pagina. */
+  function rootify(html) {
+    if (!ROOT) return html;
+    return html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:|\.\/)/g, '$1="' + ROOT)
+      .replace(/(href|src)="\.\/"/g, '$1="' + ROOT + '"');
+  }
+
+  /** Interne link in de huidige taal: TAOL.link('/contact.html?x=1') → 'en/contact.html?x=1' */
   function link(href) {
-    if (lang !== 'en' || !href || href.charAt(0) !== '/') return href;
+    if (!href || href.charAt(0) !== '/') return href;
     var m = href.match(/^([^?#]*)(.*)$/);
-    return (PATHS[m[1]] || m[1]) + m[2];
+    return url((lang === 'en' ? (PATHS[m[1]] || m[1]) : m[1]) + m[2]);
   }
 
   function loadDict(l) {
     if (dicts[l]) return Promise.resolve(dicts[l]);
-    return fetch('/assets/lang/' + l + '.json', { cache: 'no-cache' })
+    return fetch(url('/assets/lang/' + l + '.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
       .then(function (d) { dicts[l] = d; return d; });
@@ -63,9 +79,9 @@
   /** Taal wisselen = naar de vertaalde versie van deze pagina gaan. */
   function alternateUrl(l) {
     var alt = document.querySelector('link[rel="alternate"][hreflang="' + l + '"]');
-    var url = alt ? alt.getAttribute('href') : (l === 'en' ? '/en/' : '/');
-    try { var u = new URL(url, location.href); url = u.pathname; } catch (e) { /* oude browser */ }
-    return url + location.search + location.hash;
+    var path = alt ? alt.getAttribute('href') : (l === 'en' ? '/en/' : '/');
+    try { path = new URL(path, location.href).pathname; } catch (e) { /* oude browser */ }
+    return url(path) + location.search + location.hash;
   }
   function setLang(l) {
     try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* privémodus */ }
@@ -78,7 +94,7 @@
     if (!el) return Promise.resolve();
     return fetch(url, { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.text() : ''; })
-      .then(function (html) { el.innerHTML = html; })
+      .then(function (html) { el.innerHTML = rootify(html); })
       .catch(function () { /* offline: placeholder blijft staan */ });
   }
 
@@ -286,7 +302,7 @@
   function loadLynnPhotos() {
     var slots = document.querySelectorAll('[data-lynn-photo]');
     if (!slots.length) return;
-    fetch('/content/fotos.json', { cache: 'no-cache' })
+    fetch(url('/content/fotos.json'), { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (data) {
         function render() {
@@ -299,7 +315,7 @@
               img.decoding = 'async';
               img.loading = slot.hasAttribute('data-eager') ? 'eager' : 'lazy';
               img.width = 800; img.height = 1000;
-              img.src = item.image;
+              img.src = url(item.image);
               slot.appendChild(img);
               slot.classList.add('has-photo');
             }
@@ -318,7 +334,7 @@
     var go = function () {
       if (window.TAOL3D) { window.TAOL3D.init(document); return; }
       var s = document.createElement('script');
-      s.src = '/assets/js/scene-3d.js';
+      s.src = url('/assets/js/scene-3d.js');
       s.async = true;
       document.head.appendChild(s);
     };
@@ -337,6 +353,7 @@
     get lang() { return lang; },
     setLang: setLang,
     link: link,
+    url: url,
     observeReveal: observeReveal,
     observeDraw: observeDraw,
     initTilt: initTilt,
@@ -346,8 +363,8 @@
   /* -------------------------------------------------------------------- init */
   function init() {
     var jobs = [
-      include('header-placeholder', '/components/header' + SUFFIX + '.html'),
-      include('footer-placeholder', '/components/footer' + SUFFIX + '.html'),
+      include('header-placeholder', url('/components/header' + SUFFIX + '.html')),
+      include('footer-placeholder', url('/components/footer' + SUFFIX + '.html')),
       loadDict('nl')
     ];
     if (lang === 'en') jobs.push(loadDict('en'));

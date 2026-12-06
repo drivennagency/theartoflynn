@@ -9,11 +9,11 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: var(--beige) url('/assets/images/textures/silk-light-1.webp') center / cover;
+  background: var(--beige) url('../images/textures/silk-light-1.webp') center / cover;
   border-radius: var(--radius);
   isolation: isolate;
 }
-.photo-slot--dark { background-color: var(--beige); background-image: url('/assets/images/textures/silk-light-3.webp'); }
+.photo-slot--dark { background-color: var(--beige); background-image: url('../images/textures/silk-light-3.webp'); }
 .photo-slot--arch { border-radius: 999px 999px var(--radius) var(--radius); }
 .photo-slot--square { aspect-ratio: 1; }
 .photo-slot--wide { aspect-ratio: 4 / 3; }

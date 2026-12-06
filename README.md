@@ -55,6 +55,12 @@ python3 -m http.server 8080
 
 Ga daarna naar http://localhost:8080.
 
+## Hosting
+
+Alle interne paden zijn relatief (`../assets/...`), dus de site werkt op een eigen domein (Netlify, Vercel)
+én in een submap zoals GitHub Pages (`https://drivennagency.github.io/theartoflynn/`).
+Header en footer krijgen hun paden in `main.js` aangepast aan de diepte van de pagina (`data-root` op `<html>`).
+
 ## Livegang (Netlify)
 
 1. Koppel deze GitHub-repository in Netlify (*Add new site → Import from Git*). Build command: leeg. Publish directory: `.`.
