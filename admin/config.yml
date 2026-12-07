@@ -8,7 +8,7 @@
 backend:
   name: github
   repo: drivennagency/theartoflynn
-  branch: main
+  branch: claude/sweet-tesla-uzs47b  # de branch waar de live site vandaan komt
   # Optioneel: "Inloggen met GitHub" via een gratis Cloudflare Worker
   # (https://github.com/sveltia/sveltia-cms-auth). Zonder base_url kan Lynn
   # inloggen met een persoonlijke GitHub-toegangstoken.

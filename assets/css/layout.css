@@ -497,6 +497,11 @@ body[data-page='contact'] .footer-cta { display: none; }
   gap: 3rem;
   padding: clamp(4rem, 7vw, 7rem) 0 clamp(3rem, 5vw, 4.5rem);
 }
+/* mobiel: merk en contact over de volle breedte, navigatie en services naast elkaar */
+@media (max-width: 767px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 2.4rem 1.2rem; }
+  .footer-main > .footer-brand, .footer-main > :last-child { grid-column: 1 / -1; }
+}
 @media (min-width: 768px) { .footer-main { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1200px) { .footer-main { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 4rem; } }
 .footer-brand img { width: clamp(170px, 18vw, 240px); height: auto; margin-bottom: 1.6rem; transition: transform var(--t-fast) var(--ease); }

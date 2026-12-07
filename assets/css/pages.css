@@ -29,6 +29,7 @@
 .hero__trust li { display: inline-flex; align-items: center; gap: 0.6rem; }
 .hero__trust svg { width: 20px; height: 20px; color: var(--gold); }
 .hero__visual { position: relative; justify-self: center; width: min(82%, max(420px, 22vw)); }
+@media (max-width: 1023px) { .hero__visual { width: min(74%, 340px); margin-bottom: 2.5rem; } }
 @media (min-width: 1024px) { .hero__visual { justify-self: end; margin-right: clamp(0rem, 4vw, 5rem); } }
 .hero__visual .photo-slot { aspect-ratio: 3 / 4; box-shadow: var(--shadow-lift); }
 .hero__visual .badge-seal { position: absolute; left: -1.2rem; bottom: 12%; z-index: 3; }
@@ -128,3 +129,14 @@ html.js .hero [data-hero-in='5'] { animation-delay: 0.75s; }
 /* ---------- 404 ---------- */
 .error-page { min-height: calc(100svh - var(--header-h)); display: grid; place-items: center; text-align: center; }
 .error-page .mega { font-family: var(--f-display); font-size: var(--fs-mega); line-height: 1; color: var(--gold-light); }
+
+/* 404: bruin vlak met een "omgevallen make-uptas" in 3D */
+.error-page { position: relative; isolation: isolate; overflow: hidden; }
+.error-page > .scene-3d { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+.error-page > .scene-3d.is-ready { opacity: 1; }
+.error-page .mega { margin-bottom: 0.5rem; }
+
+/* certificaat-kaart in een bruin blok */
+.section--dark .cert, .section--deep .cert { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.16); color: var(--white); }
+.section--dark .cert p, .section--deep .cert p { color: rgba(255, 255, 255, 0.74); }
+.section--dark .cert .eyebrow { color: var(--gold-light); }

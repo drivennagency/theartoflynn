@@ -10,22 +10,14 @@
   overflow: hidden;
   aspect-ratio: 4 / 5;
   background: var(--beige) url('../images/textures/silk-light-1.webp') center / cover;
-  border-radius: var(--radius);
+  border-radius: var(--radius-photo);
   isolation: isolate;
 }
 .photo-slot--dark { background-color: var(--beige); background-image: url('../images/textures/silk-light-3.webp'); }
-.photo-slot--arch { border-radius: 999px 999px var(--radius) var(--radius); }
+/* Foto's strak en rechthoekig: Lynn uploadt ze in volledig formaat */
+.photo-slot--arch { border-radius: var(--radius-photo); }
 .photo-slot--square { aspect-ratio: 1; }
 .photo-slot--wide { aspect-ratio: 4 / 3; }
-.photo-slot::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-}
 .photo-slot__mark {
   position: absolute;
   inset: 0;
@@ -105,7 +97,7 @@
   position: absolute;
   inset: 2.2rem -1.4rem -1.4rem 2.2rem;
   border: 1px solid var(--gold);
-  border-radius: 999px 999px var(--radius) var(--radius);
+  border-radius: var(--radius-photo);
   z-index: -1;
 }
 .split__text h2 { margin-bottom: 1.6rem; }
@@ -124,12 +116,13 @@
   overflow: hidden;
   isolation: isolate;
   color: var(--brown);
-  border-radius: 999px 999px var(--radius) var(--radius);
+  border-radius: var(--radius-photo);
   background: var(--beige);
   transform-style: preserve-3d;
   transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
   will-change: transform;
 }
+@media (max-width: 639px) { .service-card { min-height: 380px; } }
 @media (min-width: 640px) and (max-width: 1199px) { .service-card { min-height: 520px; } }
 .service-card__bg { position: absolute; inset: 0; z-index: -2; }
 .service-card__bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
@@ -140,14 +133,6 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(180deg, rgba(250, 248, 245, 0) 35%, rgba(250, 248, 245, 0.82) 62%, rgba(250, 248, 245, 0.97) 100%);
-}
-.service-card::after {
-  content: '';
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: inherit;
-  pointer-events: none;
 }
 .service-card:hover { box-shadow: var(--shadow-lift); }
 .service-card__num { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); margin-top: auto; }
