@@ -46,6 +46,7 @@ collections:
     description: >-
       Voeg hier je projecten toe. Elk project verschijnt automatisch in het
       portfolio (bij de gekozen look) én op de servicepagina('s) die je aanvinkt.
+    editor: { preview: false }
     format: json
     files:
       - name: projecten
@@ -136,6 +137,7 @@ collections:
   - name: fotos
     label: Foto's van Lynn
     description: Portretfoto's die op de homepage en de pagina 'Over mij' staan. Zolang een vak leeg is, toont de website een stijlvolle placeholder.
+    editor: { preview: false }
     format: json
     files:
       - name: fotos
@@ -175,6 +177,7 @@ collections:
   - name: prijzen
     label: Prijslijst
     description: Pas prijzen, tijdsduur en omschrijvingen aan. Wijzigingen verschijnen op de prijslijst én op de servicepagina's.
+    editor: { preview: false }
     format: json
     files:
       - name: prijzen
