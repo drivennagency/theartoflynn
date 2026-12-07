@@ -1,11 +1,11 @@
 /* ==========================================================================
    The Art of Lynn — portfolio.js
-   Leest content/portfolio.json (beheerd door Lynn via Sveltia CMS) en toont:
+   Leest content/portfolio.json (beheerd door Lynn via het CMS) en toont:
    - [data-portfolio="full"]     → portfoliopagina: filters + horizontale rijen per look
    - [data-portfolio="service"]  → servicepagina: projecten van één service (data-service)
    - [data-portfolio="featured"] → homepage: uitgelichte / nieuwste projecten
    - img[data-service-cover]     → servicekaart krijgt eerste foto van die service
-   Elke kaart heeft een vierkante slider die automatisch soepel doorloopt
+   Elke kaart heeft een slider die automatisch soepel doorloopt
    (na de laatste foto weer terug naar de eerste).
    ========================================================================== */
 (function () {
@@ -113,7 +113,7 @@
     imgs.forEach(function (src, n) {
       html += '<img class="fade-slider__slide' + (n === 0 ? ' is-active' : '') + '" src="' + esc(src) + '" alt="' +
         esc(title + (lookLabel ? ', ' + lookLabel : '') + (imgs.length > 1 ? ' (' + (n + 1) + '/' + imgs.length + ')' : '')) +
-        '" width="1200" height="1200" loading="' + (eager && n === 0 ? 'eager' : 'lazy') + '" decoding="async">';
+        '" width="1200" height="1500" loading="' + (eager && n === 0 ? 'eager' : 'lazy') + '" decoding="async">';
     });
     if (imgs.length > 1) {
       html += '<span class="fade-slider__count">1 / ' + imgs.length + '</span><div class="fade-slider__dots" aria-hidden="true">';
@@ -353,7 +353,7 @@
           if (kind === 'full') renderFull(m);
           if (kind === 'service') {
             var svc = m.getAttribute('data-service');
-            renderSubset(m, projects.filter(function (p) { return servicesOf(p).indexOf(svc) > -1; }), 'ui.pf.serviceRow');
+            renderSubset(m, projects.filter(function (p) { return servicesOf(p).indexOf(svc) > -1; }).slice(0, 12), 'ui.pf.serviceRow');
           }
           if (kind === 'featured') {
             var featured = projects.filter(function (p) { return p.featured; });

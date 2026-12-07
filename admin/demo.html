@@ -18,11 +18,16 @@
   <script src="https://unpkg.com/decap-cms@^3.8.3/dist/decap-cms.js"></script>
   <script>
     (async function () {
-      const names = ['portfolio.json', 'fotos.json', 'prijzen.json'];
-      const content = {};
-      for (const n of names) {
-        try { content[n] = { content: await (await fetch('../content/' + n, { cache: 'no-store' })).text() }; } catch (e) {}
-      }
+      const content = { portfolio: {} };
+      try { content['prijzen.json'] = { content: await (await fetch('../content/prijzen.json', { cache: 'no-store' })).text() }; } catch (e) {}
+      // elk project is een eigen bestand in content/portfolio/: haal ze uit het overzicht
+      try {
+        const index = await (await fetch('../content/portfolio.json', { cache: 'no-store' })).json();
+        (index.projects || []).forEach(function (p) {
+          const id = p.id; const copy = Object.assign({}, p); delete copy.id;
+          if (id) content.portfolio[id + '.json'] = { content: JSON.stringify(copy, null, 2) };
+        });
+      } catch (e) {}
       window.repoFiles = { content: content };
       CMS.init({ config: { backend: { name: 'test-repo' } } });
     })();

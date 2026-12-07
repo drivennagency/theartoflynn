@@ -32,7 +32,10 @@ auth:
 locale: nl
 site_url: https://theartoflynn.vercel.app
 display_url: https://theartoflynn.vercel.app
-logo_url: /assets/images/icon-512.png
+# eigen logo op het inlogscherm en in de kopbalk van het beheer
+logo:
+  src: /assets/images/logo-dark.png
+  show_in_header: true
 
 # Standaardmap voor uploads (portfolio-foto's)
 media_folder: uploads/portfolio
@@ -42,136 +45,102 @@ collections:
   # ------------------------------------------------------------------ PORTFOLIO
   - name: portfolio
     label: Portfolio
-    label_singular: Portfolio
+    label_singular: project
     description: >-
-      Voeg hier je projecten toe. Elk project verschijnt automatisch in het
-      portfolio (bij de gekozen look) én op de servicepagina('s) die je aanvinkt.
+      Elk project is een eigen mapje: de gegevens staan in content/portfolio/ en de
+      foto's in uploads/portfolio/<naam-van-het-project>/. Een project verschijnt
+      automatisch in het portfolio (bij de gekozen look) én op de servicepagina('s)
+      die je aanvinkt.
     editor: { preview: false }
+    folder: content/portfolio
+    create: true
+    delete: true
     format: json
-    files:
-      - name: projecten
-        label: Portfolio-projecten
-        file: content/portfolio.json
+    extension: json
+    identifier_field: title
+    slug: "{{year}}-{{month}}-{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ['date', 'title']
+    view_groups:
+      - { label: Look, field: look }
+    view_filters:
+      - { label: "Uitgelicht op de homepage", field: featured, pattern: true }
+      - { label: "Verborgen", field: published, pattern: false }
+    # foto's van elk project in een eigen map, met dezelfde naam als het project
+    media_folder: /uploads/portfolio/{{filename}}
+    public_folder: /uploads/portfolio/{{filename}}
+    fields:
+      - name: title
+        label: Interne naam
+        hint: "Alleen voor jezelf, bijv. 'Bruid Sanne – juni 2026'."
+        widget: string
+      - name: published
+        label: Zichtbaar op de website
+        widget: boolean
+        default: true
+      - name: featured
+        label: Uitlichten op de homepage
+        widget: boolean
+        default: false
+      - name: date
+        label: Datum
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        required: false
+      - name: look
+        label: Look (rij in het portfolio)
+        widget: select
+        options:
+          - { label: "Flawless / Baby Glow make-up", value: flawless }
+          - { label: "Full Glam make-up", value: full-glam }
+          - { label: "Zwart/wit make-up", value: zwart-wit }
+          - { label: "Smokey eye make-up", value: smokey-eye }
+          - { label: "Bridal make-up", value: bridal }
+          - { label: "Night Out make-up", value: night-out }
+      - name: services
+        label: Toon ook op servicepagina
+        hint: "Kies één of meer gelegenheden. Het project verschijnt dan ook op die servicepagina('s)."
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: "Bruidsmake-up (bruiloft)", value: bruiloft }
+          - { label: "Fotoshoot make-up", value: fotoshoot }
+          - { label: "Evenementen & feesten", value: evenement }
+          - { label: "Babyshower make-up", value: babyshower }
+      - name: images
+        label: Foto's
+        label_singular: foto
+        hint: "Voeg één of meer foto's toe (staand werkt het mooist). Bij meerdere foto's lopen ze automatisch in elkaar over. De eerste foto is de omslag. In het overzicht wordt de foto netjes bijgesneden; als je het project opent, is de hele foto te zien."
+        widget: list
+        min: 1
+        field: { name: image, label: Foto, widget: image }
+      - name: nl
+        label: Nederlandse tekst
+        widget: object
         fields:
-          - name: projects
-            label: Projecten
-            label_singular: project
-            widget: list
-            add_to_top: true
-            collapsed: true
-            summary: "{{fields.title}} — {{fields.look}}"
-            fields:
-              - name: title
-                label: Interne naam
-                hint: "Alleen voor jezelf, bijv. 'Bruid Sanne – juni 2026'."
-                widget: string
-              - name: published
-                label: Zichtbaar op de website
-                widget: boolean
-                default: true
-              - name: featured
-                label: Uitlichten op de homepage
-                widget: boolean
-                default: false
-              - name: date
-                label: Datum
-                widget: datetime
-                time_format: false
-                format: YYYY-MM-DD
-                required: false
-              - name: look
-                label: Look (rij in het portfolio)
-                widget: select
-                options:
-                  - { label: "Flawless / Baby Glow make-up", value: flawless }
-                  - { label: "Full Glam make-up", value: full-glam }
-                  - { label: "Zwart/wit make-up", value: zwart-wit }
-                  - { label: "Smokey eye make-up", value: smokey-eye }
-                  - { label: "Bridal make-up", value: bridal }
-                  - { label: "Night Out make-up", value: night-out }
-              - name: services
-                label: Toon ook op servicepagina
-                hint: "Kies één of meer gelegenheden. Het project verschijnt dan ook op die servicepagina('s)."
-                widget: select
-                multiple: true
-                min: 1
-                options:
-                  - { label: "Bruidsmake-up (bruiloft)", value: bruiloft }
-                  - { label: "Fotoshoot make-up", value: fotoshoot }
-                  - { label: "Evenementen & feesten", value: evenement }
-                  - { label: "Babyshower make-up", value: babyshower }
-              - name: images
-                label: Foto's (vierkant)
-                label_singular: foto
-                hint: "Voeg één of meer vierkante foto's toe. Bij meerdere foto's lopen ze automatisch in elkaar over. De eerste foto is de omslag."
-                widget: list
-                min: 1
-                field: { name: image, label: Foto, widget: image }
-              - name: nl
-                label: Nederlandse tekst
-                widget: object
-                fields:
-                  - { name: title, label: Titel, widget: string }
-                  - { name: text, label: Omschrijving, widget: text, required: false }
-              - name: en
-                label: English text
-                hint: "Leeg laten? Dan wordt de Nederlandse tekst getoond."
-                widget: object
-                required: false
-                fields:
-                  - { name: title, label: Title, widget: string, required: false }
-                  - { name: text, label: Description, widget: text, required: false }
-              - name: client
-                label: Klant / samenwerking (optioneel)
-                hint: "Bijv. naam van fotograaf, merk of locatie."
-                widget: string
-                required: false
-              - name: logo
-                label: Bedrijfslogo (optioneel)
-                widget: image
-                required: false
-                media_folder: /uploads/logos
-                public_folder: /uploads/logos
-
-  # ------------------------------------------------------------- FOTO'S LYNN
-  - name: fotos
-    label: Foto's van Lynn
-    description: Portretfoto's die op de homepage en de pagina 'Over mij' staan. Zolang een vak leeg is, toont de website een stijlvolle placeholder.
-    editor: { preview: false }
-    format: json
-    files:
-      - name: fotos
-        label: Foto's van Lynn
-        file: content/fotos.json
+          - { name: title, label: Titel, widget: string }
+          - { name: text, label: Omschrijving, widget: text, required: false }
+      - name: en
+        label: English text
+        hint: "Leeg laten? Dan wordt de Nederlandse tekst getoond."
+        widget: object
+        required: false
         fields:
-          - name: hero
-            label: "Homepage – grote foto bovenaan (staand, 3:4)"
-            widget: object
-            fields:
-              - { name: image, label: Foto, widget: image, required: false, media_folder: /uploads/lynn, public_folder: /uploads/lynn }
-              - { name: alt_nl, label: Omschrijving (NL), widget: string, required: false, hint: "Bijv. 'Lynn van Wijk aan het werk als make-up artist'" }
-              - { name: alt_en, label: Description (EN), widget: string, required: false }
-          - name: home_intro
-            label: "Homepage – 'Hoi, ik ben Lynn' (staand, 4:5)"
-            widget: object
-            fields:
-              - { name: image, label: Foto, widget: image, required: false, media_folder: /uploads/lynn, public_folder: /uploads/lynn }
-              - { name: alt_nl, label: Omschrijving (NL), widget: string, required: false, hint: "Bijv. 'Lynn van Wijk aan het werk als make-up artist'" }
-              - { name: alt_en, label: Description (EN), widget: string, required: false }
-          - name: over_mij
-            label: "Over mij – portret (staand, 4:5)"
-            widget: object
-            fields:
-              - { name: image, label: Foto, widget: image, required: false, media_folder: /uploads/lynn, public_folder: /uploads/lynn }
-              - { name: alt_nl, label: Omschrijving (NL), widget: string, required: false, hint: "Bijv. 'Lynn van Wijk aan het werk als make-up artist'" }
-              - { name: alt_en, label: Description (EN), widget: string, required: false }
-          - name: over_mij_werk
-            label: "Over mij – Lynn aan het werk (liggend, 4:3)"
-            widget: object
-            fields:
-              - { name: image, label: Foto, widget: image, required: false, media_folder: /uploads/lynn, public_folder: /uploads/lynn }
-              - { name: alt_nl, label: Omschrijving (NL), widget: string, required: false, hint: "Bijv. 'Lynn van Wijk aan het werk als make-up artist'" }
-              - { name: alt_en, label: Description (EN), widget: string, required: false }
+          - { name: title, label: Title, widget: string, required: false }
+          - { name: text, label: Description, widget: text, required: false }
+      - name: client
+        label: Klant / samenwerking (optioneel)
+        hint: "Bijv. naam van fotograaf, merk of locatie."
+        widget: string
+        required: false
+      - name: logo
+        label: Bedrijfslogo (optioneel)
+        widget: image
+        required: false
+        media_folder: /uploads/logos
+        public_folder: /uploads/logos
 
   # --------------------------------------------------------------- PRIJSLIJST
   - name: prijzen

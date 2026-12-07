@@ -1,0 +1,39 @@
+# Werkt het portfolio-overzicht (content/portfolio.json) bij zodra er via het CMS
+# een project is toegevoegd, gewijzigd of verwijderd in content/portfolio/.
+name: Portfolio-overzicht bijwerken
+
+on:
+  push:
+    paths:
+      - 'content/portfolio/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-index-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Overzicht maken
+        run: node scripts/build-portfolio-index.js
+      - name: Opslaan als er iets is veranderd
+        run: |
+          if git diff --quiet -- content/portfolio.json; then
+            echo "Geen wijzigingen."
+            exit 0
+          fi
+          git config user.name "portfolio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/portfolio.json
+          git commit -m "Portfolio-overzicht bijgewerkt"
+          git pull --rebase
+          git push

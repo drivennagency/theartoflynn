@@ -35,10 +35,15 @@ Decap CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheert.
 │   ├── icons/sprite.svg          Alle iconen (lijniconen die zichzelf tekenen: class="draw")
 │   └── images/                   Logo's, favicon, og-image, satijn-texturen
 ├── content/                      ← beheerd via het CMS
-│   ├── portfolio.json
+│   ├── portfolio/                ← elk project een eigen bestand (via het CMS)
+│   ├── portfolio.json            ← overzicht, automatisch gemaakt (scripts/build-portfolio-index.js)
 │   ├── prijzen.json
-│   └── fotos.json
-├── uploads/                      ← foto's die via het CMS worden geüpload
+│   └── fotos.json                ← foto's van Lynn zelf (handmatig, niet in het CMS)
+├── uploads/
+│   ├── portfolio/<project>/      ← foto's per project, in een map met de naam van het project
+│   └── lynn/                     ← foto's van Lynn zelf
+├── scripts/build-portfolio-index.js   Maakt content/portfolio.json uit content/portfolio/
+├── .github/workflows/portfolio-index.yml   Draait dat script na elke wijziging in het portfolio
 ├── admin/                        Decap CMS met DecapBridge-login (index.html + config.yml)
 ├── src/                          Bron van de 3D-scènes (scene-3d.js) + bouwscript
 ├── sitemap.xml · robots.txt · llms.txt · site.webmanifest · favicon.ico
@@ -77,8 +82,8 @@ Ga naar `https://theartoflynn.vercel.app/admin/` en klik op **Inloggen**.
 - **Gebruikers toevoegen of verwijderen**: op decapbridge.com bij de site "The Art of Lynn" (uitnodiging per e-mail).
 - DecapBridge schrijft naar GitHub met een fine-grained token van de beheerder. Verloopt dat token, vernieuw het dan op GitHub
   en plak het nieuwe token bij de site op decapbridge.com (anders kan Lynn niet meer opslaan).
-- **Portfolio**: per project kiest Lynn een *look* (de rij in het portfolio) en één of meer *services*. Het project verschijnt dan automatisch op het portfolio **én** op die servicepagina('s). Meerdere vierkante foto's lopen automatisch in elkaar over. Verder: tekst in NL en EN, en optioneel een bedrijfslogo en klantnaam. Met "Uitlichten op de homepage" komt het project op de homepage.
-- **Foto's van Lynn**: vier vakken (homepage en Over mij). Zolang een vak leeg is, toont de site een stijlvolle placeholder.
+- **Portfolio**: per project kiest Lynn een *look* (de rij in het portfolio) en één of meer *services*. Het project verschijnt dan automatisch op het portfolio **én** op die servicepagina('s). Elk project wordt een eigen bestand in `content/portfolio/` en de foto's komen in een eigen map `uploads/portfolio/<project>/`. Na opslaan maakt een GitHub Action het overzicht `content/portfolio.json` bij; het project staat dan binnen ± 2 minuten live. Foto's mogen elk formaat hebben: in de kaarten worden ze staand bijgesneden, in het projectvenster is de hele foto te zien. Meerdere foto's lopen automatisch in elkaar over. Verder: tekst in NL en EN, en optioneel een bedrijfslogo en klantnaam. Met "Uitlichten op de homepage" komt het project op de homepage.
+- **Foto's van Lynn** staan niet in het CMS: zet ze in `uploads/lynn/` en vul de paden in `content/fotos.json` in (vakken `hero`, `home_intro`, `over_mij`, `over_mij_werk`). Zolang een vak leeg is, toont de site een stijlvolle placeholder.
 - **Prijslijst**: prijzen, duur, toelichting en "op aanvraag" per behandeling. De wijzigingen verschijnen op de prijslijst, de servicepagina's en de homepage.
 
 Tip voor Lynn: upload foto's bij voorkeur niet groter dan ± 2500 px of 2 MB (bijv. via "Exporteren" of een gratis verkleiner), dan laadt de site snel.
@@ -117,7 +122,7 @@ Nummer +31 6 28 24 54 10, met een klaargezet bericht per taal. Op servicepagina'
 
 ## Nog te doen / te controleren
 
-- [ ] Foto's van Lynn toevoegen via het CMS (Foto's van Lynn)
+- [ ] Foto's van Lynn toevoegen (`uploads/lynn/` + `content/fotos.json`)
 - [ ] Portfolio vullen via het CMS
 - [ ] Instagram-account `@theartoflynn` aanmaken (de link staat al klaar)
 - [ ] Prijzen definitief maken (CMS → Prijslijst)
