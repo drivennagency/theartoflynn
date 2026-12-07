@@ -2,7 +2,7 @@
 
 Website voor **The Art of Lynn**, make-up artist Lynn van Wijk ('s-Gravenzande).
 Puur HTML + CSS + vanilla JavaScript: geen installatie en geen buildstap. Tweetalig (NL/EN), met
-Sveltia CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheert.
+Decap CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheert.
 
 ## Mappenstructuur
 
@@ -39,7 +39,7 @@ Sveltia CMS waarmee Lynn zelf het portfolio, de prijslijst en haar foto's beheer
 │   ├── prijzen.json
 │   └── fotos.json
 ├── uploads/                      ← foto's die via het CMS worden geüpload
-├── admin/                        Sveltia CMS (index.html + config.yml)
+├── admin/                        Decap CMS met DecapBridge-login (index.html + config.yml)
 ├── src/                          Bron van de 3D-scènes (scene-3d.js) + bouwscript
 ├── sitemap.xml · robots.txt · llms.txt · site.webmanifest · favicon.ico
 └── netlify.toml
@@ -69,24 +69,19 @@ Header en footer krijgen hun paden in `main.js` aangepast aan de diepte van de p
 3. Het CMS slaat op in de branch `claude/sweet-tesla-uzs47b` (zie `admin/config.yml`), dezelfde branch waar Vercel/GitHub Pages de live site van bouwen.
    Stel in Vercel bij *Settings → Environments → Production* deze branch in als Branch Tracking. Kies je later een andere branch (bijv. `main`), pas dan ook `branch:` in `admin/config.yml` aan.
 
-## Sveltia CMS: zo voegt Lynn content toe
+## Beheer (Decap CMS): zo voegt Lynn content toe
 
-Ga naar `https://<domein>/admin/`.
+Ga naar `https://theartoflynn.vercel.app/admin/` en klik op **Inloggen**.
 
-- **Toegang geven** (eenmalig, door de beheerder van de repository):
-  1. Lynn maakt een gratis GitHub-account aan.
-  2. Nodig haar uit op GitHub: *drivennagency/theartoflynn → Settings → Collaborators and teams → Add people*, met de rol **Write**. Lynn accepteert de uitnodiging via de e-mail.
-- **Inloggen**, kies één van de twee:
-  - *Sign in with Token* (direct te gebruiken): Lynn maakt op GitHub een token via *Settings → Developer settings → Personal access tokens → Fine-grained tokens*,
-    met als *Resource owner* `drivennagency`, alleen de repository `theartoflynn` en *Contents: Read and write*. Dat token plakt ze één keer op `/admin/`.
-    Let op: de organisatie moet fine-grained tokens toestaan (*Organization settings → Personal access tokens*) en het verzoek eventueel goedkeuren.
-  - *Sign in with GitHub* (één klik, prettigst voor Lynn): maak een GitHub OAuth App aan en zet de gratis [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) Cloudflare Worker op.
-    Vul daarna de Worker-URL in bij `base_url` in `admin/config.yml`.
+- **Inloggen** gaat via [DecapBridge](https://decapbridge.com): met Google, Microsoft of e-mail en wachtwoord. Lynn heeft geen GitHub-account nodig.
+- **Gebruikers toevoegen of verwijderen**: op decapbridge.com bij de site "The Art of Lynn" (uitnodiging per e-mail).
+- DecapBridge schrijft naar GitHub met een fine-grained token van de beheerder. Verloopt dat token, vernieuw het dan op GitHub
+  en plak het nieuwe token bij de site op decapbridge.com (anders kan Lynn niet meer opslaan).
 - **Portfolio**: per project kiest Lynn een *look* (de rij in het portfolio) en één of meer *services*. Het project verschijnt dan automatisch op het portfolio **én** op die servicepagina('s). Meerdere vierkante foto's lopen automatisch in elkaar over. Verder: tekst in NL en EN, en optioneel een bedrijfslogo en klantnaam. Met "Uitlichten op de homepage" komt het project op de homepage.
 - **Foto's van Lynn**: vier vakken (homepage en Over mij). Zolang een vak leeg is, toont de site een stijlvolle placeholder.
 - **Prijslijst**: prijzen, duur, toelichting en "op aanvraag" per behandeling. De wijzigingen verschijnen op de prijslijst, de servicepagina's en de homepage.
 
-Geüploade foto's worden automatisch verkleind tot maximaal 2000 px en omgezet naar WebP.
+Tip voor Lynn: upload foto's bij voorkeur niet groter dan ± 2500 px of 2 MB (bijv. via "Exporteren" of een gratis verkleiner), dan laadt de site snel.
 
 ## 3D-scènes (three.js)
 

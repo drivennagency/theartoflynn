@@ -1,38 +1,42 @@
 # ==========================================================================
-#  Sveltia CMS — The Art of Lynn
-#  Inloggen: https://<jouw-domein>/admin/
-#  Alles wat hier wordt opgeslagen, wordt als commit in GitHub gezet en staat
-#  na ±1 minuut live (automatische deploy).
+#  Decap CMS (met DecapBridge-login): The Art of Lynn
+#  Inloggen: https://theartoflynn.vercel.app/admin/
+#  Lynn logt in met Google, Microsoft of e-mail en wachtwoord (via DecapBridge,
+#  gebruikers beheer je op decapbridge.com). Alles wat hier wordt opgeslagen,
+#  komt als commit in GitHub en staat na ±1 minuut live.
 # ==========================================================================
 
 backend:
-  name: github
+  name: git-gateway
   repo: drivennagency/theartoflynn
   branch: claude/sweet-tesla-uzs47b  # de branch waar de live site vandaan komt
-  # Optioneel: "Inloggen met GitHub" via een gratis Cloudflare Worker
-  # (https://github.com/sveltia/sveltia-cms-auth). Zonder base_url kan Lynn
-  # inloggen met een persoonlijke GitHub-toegangstoken.
-  # base_url: https://sveltia-cms-auth.<jouw-account>.workers.dev
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/e0b85a9d-c626-4b44-b648-e89971b8caaa/pkce
+  auth_token_endpoint: /sites/e0b85a9d-c626-4b44-b648-e89971b8caaa/token
+  gateway_url: https://gateway.decapbridge.com
+  commit_messages:
+    create: Create {{collection}} “{{slug}}” - {{author-name}} via DecapBridge
+    update: Update {{collection}} “{{slug}}” - {{author-name}} via DecapBridge
+    delete: Delete {{collection}} “{{slug}}” - {{author-name}} via DecapBridge
+    uploadMedia: Upload “{{path}}” - {{author-name}} via DecapBridge
+    deleteMedia: Delete “{{path}}” - {{author-name}} via DecapBridge
+    openAuthoring: Message {{message}} - {{author-name}} via DecapBridge
 
-site_url: https://theartoflynn.nl
-display_url: https://theartoflynn.nl
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+locale: nl
+site_url: https://theartoflynn.vercel.app
+display_url: https://theartoflynn.vercel.app
 logo_url: /assets/images/icon-512.png
 
 # Standaardmap voor uploads (portfolio-foto's)
 media_folder: uploads/portfolio
 public_folder: /uploads/portfolio
-
-# Foto's worden bij uploaden automatisch verkleind en omgezet naar WebP
-media_libraries:
-  default:
-    config:
-      max_file_size: 25000000
-      transformations:
-        raster_image:
-          format: webp
-          quality: 85
-          width: 2000
-          height: 2000
 
 collections:
   # ------------------------------------------------------------------ PORTFOLIO
@@ -42,7 +46,6 @@ collections:
     description: >-
       Voeg hier je projecten toe. Elk project verschijnt automatisch in het
       portfolio (bij de gekozen look) én op de servicepagina('s) die je aanvinkt.
-    icon: photo_library
     format: json
     files:
       - name: projecten
@@ -98,10 +101,11 @@ collections:
                   - { label: "Babyshower make-up", value: babyshower }
               - name: images
                 label: Foto's (vierkant)
-                hint: "Upload één of meer vierkante foto's. Bij meerdere foto's lopen ze automatisch in elkaar over. De eerste foto is de omslag."
-                widget: image
-                multiple: true
+                label_singular: foto
+                hint: "Voeg één of meer vierkante foto's toe. Bij meerdere foto's lopen ze automatisch in elkaar over. De eerste foto is de omslag."
+                widget: list
                 min: 1
+                field: { name: image, label: Foto, widget: image }
               - name: nl
                 label: Nederlandse tekst
                 widget: object
@@ -132,7 +136,6 @@ collections:
   - name: fotos
     label: Foto's van Lynn
     description: Portretfoto's die op de homepage en de pagina 'Over mij' staan. Zolang een vak leeg is, toont de website een stijlvolle placeholder.
-    icon: face
     format: json
     files:
       - name: fotos
@@ -172,7 +175,6 @@ collections:
   - name: prijzen
     label: Prijslijst
     description: Pas prijzen, tijdsduur en omschrijvingen aan. Wijzigingen verschijnen op de prijslijst én op de servicepagina's.
-    icon: sell
     format: json
     files:
       - name: prijzen
