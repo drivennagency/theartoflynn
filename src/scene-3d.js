@@ -229,7 +229,9 @@ function addPearls(group, parts, list, mat, r) {
   group.add(pearls.mesh); parts.push(pearls);
 }
 
-function buildComposition(kind, m, seed, dark) {
+function buildComposition(kind, m, seed, dark, view) {
+  const sm = SMALL();
+  const aspect = (view && view.aspect) || 1;
   const group = new Group();
   const parts = [];
   const r = rng(seed);
@@ -238,12 +240,20 @@ function buildComposition(kind, m, seed, dark) {
 
   if (kind === 'hero') {
     // De foto staat in het midden (± 3,3 breed en 4,4 hoog): de objecten liggen rond de randen
-    const f = SMALL() ? 0.8 : 1;
-    add(makeCompact, { x: -1.9 * f, y: 1.72, z: 0.6, rx: 0.62, ry: 0.45, rz: 0.1, s: 0.58, delay: 0.3 });
-    add(makeBrush, { x: 0.85 * f, y: 2.2, z: 0.9, rz: -1.22, rx: 0.15, s: 0.72, delay: 0.5 });
-    add(makeLipstick, { x: (SMALL() ? 1.55 : 1.2), y: SMALL() ? -1.75 : -2.2, z: 1.0, rz: 0.2, rx: 0.12, s: 0.64, spin: 0.35, delay: 0.7 });
-    addPearls(group, parts, [[-2.3 * f, -0.3, 0.4, 0.17], [-1.95 * f, -2.25, 0.8, 0.24], [0.35, 2.6, -0.3, 0.12], [1.15, -2.6, 0.5, 0.13], [2.45 * f, 0.15, 0.2, 0.11], [-0.85, -2.65, 0.3, 0.09]], m.pearl, r);
-    glitter({ count: 70, w: 7, h: 5.4, d: 2.5, size: 0.055 });
+    if (sm) {
+      // mobiel: de canvas ligt vóór de foto; de objecten liggen als een flatlay op de hoeken
+      add(makeCompact, { x: -1.5, y: 2.05, z: 0.6, rx: 0.62, ry: 0.45, rz: 0.15, s: 0.48, delay: 0.3 });
+      add(makeLipstick, { x: 1.5, y: -1.9, z: 1.0, rz: -0.25, rx: 0.12, s: 0.55, spin: 0.35, delay: 0.5 });
+      add(makeBrush, { x: -1.35, y: -2.05, z: 0.9, rz: 1.05, rx: 0.15, s: 0.55, delay: 0.7 });
+      addPearls(group, parts, [[1.55, 2.2, 0.6, 0.16], [1.2, 2.45, 0.4, 0.1], [1.85, 1.9, 0.5, 0.08], [-1.75, -1.25, 0.8, 0.12]], m.pearl, r);
+      glitter({ count: 40, w: 4.4, h: 5.4, d: 2.5, size: 0.05 });
+    } else {
+      add(makeCompact, { x: -1.9, y: 1.72, z: 0.6, rx: 0.62, ry: 0.45, rz: 0.1, s: 0.58, delay: 0.3 });
+      add(makeBrush, { x: 0.85, y: 2.2, z: 0.9, rz: -1.22, rx: 0.15, s: 0.72, delay: 0.5 });
+      add(makeLipstick, { x: 1.2, y: -2.2, z: 1.0, rz: 0.2, rx: 0.12, s: 0.64, spin: 0.35, delay: 0.7 });
+      addPearls(group, parts, [[-2.3, -0.3, 0.4, 0.17], [-1.95, -2.25, 0.8, 0.24], [0.35, 2.6, -0.3, 0.12], [1.15, -2.6, 0.5, 0.13], [2.45, 0.15, 0.2, 0.11], [-0.85, -2.65, 0.3, 0.09]], m.pearl, r);
+      glitter({ count: 70, w: 7, h: 5.4, d: 2.5, size: 0.055 });
+    }
   }
 
   if (kind === 'page') {
@@ -255,7 +265,17 @@ function buildComposition(kind, m, seed, dark) {
     glitter({ count: 45, w: 5, h: 4.4, d: 2, size: 0.05 });
   }
 
-  if (kind === 'cta') {
+  if (kind === 'cta' && sm) {
+    // mobiel: een strook boven en onder de tekst (de holder schaalt naar 9 eenheden breed)
+    const top = 4.5 * aspect - 1.55, bot = -(4.5 * aspect - 1.25);
+    add(makeLipstick, { x: -2.3, y: top, z: 0.2, rz: 0.5, rx: 0.1, s: 0.95, spin: 0.3, delay: 0.1 });
+    add(makeCompact, { x: 2.2, y: top + 0.1, z: -0.2, rx: 0.7, ry: -0.4, s: 0.75, delay: 0.3 });
+    add(makeBrush, { x: 0.3, y: bot, z: 0.2, rz: -1.4, rx: 0.12, s: 0.95, delay: 0.2 });
+    addPearls(group, parts, [[0, top + 0.4, 0.3, 0.2], [-0.6, top - 0.5, 0.2, 0.12], [-2.9, bot + 0.2, 0.5, 0.22], [2.9, bot - 0.1, 0.4, 0.16], [3.5, bot + 0.5, 0, 0.1]], m.pearl, r);
+    glitter({ count: 60, w: 9, h: 9 * aspect, d: 2, size: 0.06 });
+  }
+
+  if (kind === 'cta' && !sm) {
     add(makeLipstick, { x: -5.0, y: -0.35, z: 0, rz: 0.38, rx: 0.1, s: 1, spin: 0.3, delay: 0.1 });
     add(makeCompact, { x: -6.1, y: 1.0, z: -0.6, rx: 0.65, ry: 0.5, s: 0.7, delay: 0.3 });
     add(makeBrush, { x: 5.2, y: 0.15, z: 0.2, rz: -0.95, rx: 0.12, s: 1.05, delay: 0.2 });
@@ -307,7 +327,8 @@ class Stage {
     this.camera.position.set(0, 0, 9);
 
     const dark = !!canvas.closest('.section--dark, .section--deep');
-    const { group, parts } = buildComposition(this.kind, shared.mats, seed, dark);
+    const view = { aspect: (canvas.clientHeight || 1) / (canvas.clientWidth || 1) };
+    const { group, parts } = buildComposition(this.kind, shared.mats, seed, dark, view);
     this.group = group; this.parts = parts;
     this.holder = new Group();
     this.holder.add(group);
@@ -343,14 +364,19 @@ class Stage {
       const s = (ar.height / h) * worldH / 4.4;
       this.holder.scale.setScalar(Math.max(0.35, s));
     } else if (this.kind === 'page') {
-      if (small) { this.holder.position.set(worldW * 0.3, worldH * 0.3, 0); this.holder.scale.setScalar(Math.min(0.55, worldW / 7)); }
+      if (small) {
+        // mobiel: een kleine compositie in de vrije strook boven de tekst, rechts
+        const px = h / worldH;                         // pixels per wereld-eenheid
+        this.holder.position.set(toWorldX(w * 0.7), toWorldY(Math.min(118, h * 0.2)), 0);
+        this.holder.scale.setScalar(Math.min(150, w * 0.4) / 4 / px);
+      }
       else { this.holder.position.set(worldW * 0.3, worldH * 0.04, 0); this.holder.scale.setScalar(Math.min(1.1, worldH / 5.2, worldW / 9)); }
     } else if (this.kind === 'error') {
       this.holder.position.set(0, small ? -worldH * 0.05 : 0, 0);
       this.holder.scale.setScalar(Math.min(1.1, worldW / (small ? 9.5 : 11.5)));
     } else {
       this.holder.position.set(0, 0, 0);
-      this.holder.scale.setScalar(Math.min(1.1, worldW / (small ? 11 : 14)));
+      this.holder.scale.setScalar(small ? worldW / 9 : Math.min(1.1, worldW / 14));
     }
   }
 

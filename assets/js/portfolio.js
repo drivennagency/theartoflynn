@@ -127,10 +127,14 @@
     return html + '</div>';
   }
 
-  function tagsHtml(p) {
+  /* compact = kaartje: look + hoogstens één service (+N), zodat alle kaarten even rustig blijven */
+  function tagsHtml(p, compact) {
     var html = '';
     if (p.look) html += '<span class="tag tag--gold">' + esc(t('ui.look.' + p.look)) + '</span>';
-    servicesOf(p).forEach(function (s) { html += '<span class="tag">' + esc(t('ui.service.' + s)) + '</span>'; });
+    var svcs = servicesOf(p);
+    var max = compact ? (p.look ? 1 : 2) : svcs.length;
+    svcs.slice(0, max).forEach(function (s) { html += '<span class="tag">' + esc(t('ui.service.' + s)) + '</span>'; });
+    if (svcs.length > max) html += '<span class="tag">+' + (svcs.length - max) + '</span>';
     return html;
   }
 
@@ -141,7 +145,7 @@
     return '<article class="project-card" data-project="' + idx + '">' +
       sliderHtml(p, false, false) +
       '<div class="project-card__body">' +
-      '<div class="project-card__meta">' + tagsHtml(p) + '</div>' +
+      '<div class="project-card__meta">' + tagsHtml(p, true) + '</div>' +
       '<h3>' + esc(title) + '</h3>' +
       (text ? '<p>' + esc(text) + '</p>' : '') +
       '<div class="project-card__foot">' +

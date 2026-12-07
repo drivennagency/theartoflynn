@@ -341,6 +341,41 @@
     if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
   }
 
+  /* ------------------------------------------- WhatsApp-knop: altijd contrast */
+  // Ligt de knop op een donker (bruin) vlak, dan wordt hij wit; op een licht vlak bruin.
+  function initWhatsAppContrast() {
+    var float = document.querySelector('.whatsapp-float');
+    var btn = float && float.querySelector('.whatsapp-btn');
+    if (!btn) return;
+    function bgOf(el) {
+      while (el && el !== document.documentElement) {
+        var c = getComputedStyle(el).backgroundColor;
+        var m = c && c.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/);
+        if (m && (m[4] === undefined || Number(m[4]) > 0.5)) return [Number(m[1]), Number(m[2]), Number(m[3])];
+        el = el.parentElement;
+      }
+      return [250, 248, 245];
+    }
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var r = btn.getBoundingClientRect();
+      if (!r.width) return;
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+      var under = null;
+      for (var i = 0; i < stack.length; i++) { if (!float.contains(stack[i])) { under = stack[i]; break; } }
+      var rgb = bgOf(under);
+      var lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+      float.classList.toggle('is-on-dark', lum < 0.45);
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    check();
+    setTimeout(check, 600);
+  }
+
   /* -------------------------------------------------------------- overige */
   function setYear() {
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -376,6 +411,7 @@
       initLangSwitch();
       markActiveNav();
       buildWhatsAppLinks();
+      initWhatsAppContrast();
       setYear();
       observeReveal(document);
       observeDraw(document);

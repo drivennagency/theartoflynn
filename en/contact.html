@@ -62,37 +62,20 @@
 
 <section class="section section--ivory" aria-label="Contact">
   <div class="container container--narrow contact-grid">
-    <div class="contact-grid__aside reveal">
-      <p class="eyebrow">Direct contact</p>
-      <h2 class="display" style="font-size:clamp(1.8rem,1.3rem + 2vw,3.2rem)">Choose what works for <span class="script">you</span></h2>
-      <div class="contact-cards" style="margin-top:2rem">
-        <a class="contact-card" href="https://wa.me/31628245410?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website%20and%20would%20love%20more%20information%20about%20a%20make-up%20appointment." data-wa target="_blank" rel="noopener"><span class="contact-card__icon"><svg class="draw" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-whatsapp"/></svg></span><span><small>Fastest route</small><strong>WhatsApp</strong></span></a>
-        <a class="contact-card" href="tel:+31628245410"><span class="contact-card__icon"><svg class="draw" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg></span><span><small>Call</small><strong>+31 6 28 24 54 10</strong></span></a>
-        <a class="contact-card" href="mailto:Lynnvwijk8@gmail.com"><span class="contact-card__icon"><svg class="draw" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-mail"/></svg></span><span><small>Email</small><strong>Lynnvwijk8@gmail.com</strong></span></a>
-        <a class="contact-card" href="https://www.instagram.com/theartoflynn/" target="_blank" rel="noopener"><span class="contact-card__icon"><svg class="draw" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-instagram"/></svg></span><span><small>Instagram</small><strong>@theartoflynn</strong></span></a>
-        <a class="contact-card" href="https://www.linkedin.com/in/lynn-van-wijk-46544b440/" target="_blank" rel="noopener"><span class="contact-card__icon"><svg class="draw" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-linkedin"/></svg></span><span><small>LinkedIn</small><strong>Lynn van Wijk</strong></span></a>
-      </div>
-      <ol class="mini-steps" role="list">
-        <li><span><strong>Get in touch</strong><span>Via WhatsApp, phone or the form.</span></span></li>
-        <li><span><strong>We discuss your wishes</strong><span>Completely without obligation.</span></span></li>
-        <li><span><strong>Optional: make-up trial</strong><span>Depending on the project.</span></span></li>
-        <li><span><strong>Your moment</strong><span>I come to you and you shine.</span></span></li>
-      </ol>
-    </div>
     
 <div class="form-card reveal" id="formulier">
   <form id="contact-form" action="https://formspree.io/f/xwlbkvlg" method="POST" novalidate>
-    <h2 class="display" style="font-size:clamp(1.6rem,1.2rem + 1.5vw,2.6rem);margin-bottom:.5rem">Request your appointment</h2>
-    <p class="muted" style="margin-bottom:2rem">Fill in the form and I'll get back to you as soon as possible. Completely without obligation.</p>
+    <h2 class="display" style="font-size:clamp(1.6rem,1.2rem + 1.5vw,2.6rem);margin-bottom:.5rem">Get in <span class="script">touch</span></h2>
+    <p class="muted" style="margin-bottom:2rem">Have a question or want to discuss something? Leave a message and I'll get back to you as soon as possible. Completely without obligation.</p>
     <div class="form-grid">
       <div class="field"><label for="f-first"><span>First name</span> <span class="req" aria-hidden="true">*</span></label><input id="f-first" name="voornaam" type="text" autocomplete="given-name" required maxlength="80"><span class="field__error" aria-live="polite"></span></div>
       <div class="field"><label for="f-last"><span>Last name</span> <span class="req" aria-hidden="true">*</span></label><input id="f-last" name="achternaam" type="text" autocomplete="family-name" required maxlength="80"><span class="field__error" aria-live="polite"></span></div>
       <div class="field"><label for="f-email"><span>Email</span> <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><span class="field__error" aria-live="polite"></span></div>
       <div class="field"><label for="f-phone"><span>Phone</span> <span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+()\s\-]{8,20}" maxlength="20"><span class="field__error" aria-live="polite"></span></div>
-      <div class="field field--full"><label for="f-service"><span>Which make-up would you like?</span> <span class="req" aria-hidden="true">*</span></label><select id="f-service" name="service" required><option value="" disabled selected >Choose an option</option><option value="bruidsmake-up" >Bridal make-up (incl. trial)</option><option value="fotoshoot" >Photoshoot make-up</option><option value="evenement" >Event or party</option><option value="galabal" >Prom</option><option value="babyshower" >Baby shower make-up</option><option value="anders" >Other, namely…</option></select><span class="field__error" aria-live="polite"></span></div>
+      <div class="field field--full"><label for="f-service"><span>What is it about?</span> <span class="req" aria-hidden="true">*</span></label><select id="f-service" name="service" required><option value="" disabled selected >Choose an option</option><option value="bruidsmake-up" >Bridal make-up (incl. trial)</option><option value="fotoshoot" >Photoshoot make-up</option><option value="evenement" >Event or party</option><option value="galabal" >Prom</option><option value="babyshower" >Baby shower make-up</option><option value="anders" >Other, namely…</option></select><span class="field__error" aria-live="polite"></span></div>
       <div class="field field--full field--hidden" id="f-other-wrap"><label for="f-other"><span>Describe your request</span> <span class="req" aria-hidden="true">*</span></label><input id="f-other" name="service_anders" type="text" maxlength="160" placeholder="E.g. creative look, group, brand shoot…"><span class="field__error" aria-live="polite"></span></div>
-      <div class="field"><label for="f-date"><span>What date is it for?</span> <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="datum" type="date" required><span class="field__error" aria-live="polite"></span></div>
-      <div class="field"><label for="f-address"><span>Address for the make-up</span> <span class="req" aria-hidden="true">*</span></label><input id="f-address" name="adres" type="text" autocomplete="street-address" required maxlength="200" placeholder="Street, number and town"><span class="field__error" aria-live="polite"></span></div>
+      <div class="field"><label for="f-date"><span>Date (if you know it yet)</span></label><input id="f-date" name="datum" type="date"><span class="field__error" aria-live="polite"></span></div>
+      <div class="field"><label for="f-address"><span>Town or venue</span></label><input id="f-address" name="adres" type="text" autocomplete="address-level2" maxlength="200" placeholder="E.g. &#x27;s-Gravenzande or the wedding venue"><span class="field__error" aria-live="polite"></span></div>
       <div class="field field--full"><label for="f-notes"><span>Comments</span></label><textarea id="f-notes" name="opmerkingen" rows="5" maxlength="2000" placeholder="Tell me about the occasion, the number of people, the time or your inspiration…"></textarea><span class="field__error" aria-live="polite"></span></div>
       <div class="field field--full">
         <label class="check"><input type="checkbox" name="privacy" required><span>I agree to the <a href="../en/privacy.html">privacy statement</a> and consent to being contacted about my request.</span> <span class="req" aria-hidden="true">*</span></label>
@@ -109,7 +92,7 @@
 
     <div class="form-actions">
       <button class="btn submit-btn" type="submit">
-        <span class="submit-btn__label"><span>Send my request</span></span>
+        <span class="submit-btn__label"><span>Send message</span></span>
         <svg class="submit-btn__icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-send"/></svg>
         <span class="submit-btn__spinner" aria-hidden="true"></span>
       </button>
@@ -131,6 +114,17 @@
     </div>
   </div>
 </div>
+    <aside class="contact-grid__aside reveal" style="--reveal-delay:.1s">
+      <p class="eyebrow">Prefer direct contact?</p>
+      <h2 class="display contact-aside__title">Send a <span class="script">message</span></h2>
+      <p class="muted">WhatsApp is usually the quickest way to reach me. Feel free to call as well.</p>
+      <div class="contact-quick">
+        <a class="contact-quick__item" href="https://wa.me/31628245410?text=Hi%20Lynn%2C%20I%20found%20you%20through%20your%20website%20and%20would%20love%20more%20information%20about%20a%20make-up%20appointment." data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-whatsapp"/></svg><span>WhatsApp</span></a>
+        <a class="contact-quick__item" href="tel:+31628245410"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-phone"/></svg><span><span>Call</span></span></a>
+        <a class="contact-quick__item" href="https://www.instagram.com/theartoflynn/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="../assets/icons/sprite.svg#i-instagram"/></svg><span>Instagram</span></a>
+      </div>
+      <p class="contact-aside__mail"><span>Or email</span> <a href="mailto:Lynnvwijk8@gmail.com">Lynnvwijk8@gmail.com</a></p>
+    </aside>
   </div>
 </section>
 

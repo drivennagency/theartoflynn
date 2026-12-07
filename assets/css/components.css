@@ -132,7 +132,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(250, 248, 245, 0) 35%, rgba(250, 248, 245, 0.82) 62%, rgba(250, 248, 245, 0.97) 100%);
+  background: linear-gradient(180deg, rgba(250, 248, 245, 0) 58%, rgba(250, 248, 245, 0.86) 80%, rgba(250, 248, 245, 0.97) 100%);
 }
 .service-card:hover { box-shadow: var(--shadow-lift); }
 .service-card__num { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); margin-top: auto; }
@@ -401,7 +401,7 @@ body.dialog-open { overflow: hidden; }
 .price-item { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1.2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .price-item__name { font-family: var(--f-display); font-size: clamp(0.935rem, 0.85rem + 0.34vw, 1.147rem); line-height: 1.25; }
 .price-item__price { font-family: var(--f-display); font-size: clamp(0.977rem, 0.85rem + 0.425vw, 1.232rem); white-space: nowrap; text-align: right; }
-.price-item__price small { display: block; font-family: var(--f-body); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brown-muted); }
+.price-item__price small { display: inline; margin-right: 0.45em; font-family: var(--f-body); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brown-muted); }
 .price-item__meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.86rem; color: var(--brown-muted); }
 .price-item__meta .dur { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--brown-soft); }
 .price-item__meta .dur svg { width: 14px; height: 14px; color: var(--gold); }
@@ -604,3 +604,45 @@ body.dialog-open { overflow: hidden; }
 
 /* Grid-items mogen smaller worden dan hun inhoud (voorkomt horizontale overflow bij scroll-rijen) */
 .pf-rows > *, .pf-filters > *, [data-portfolio] { min-width: 0; }
+
+/* ---------- Volledige prijslijst: overzichtelijke lijst (titel links, prijzen rechts) ---------- */
+.price-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 0 clamp(2rem, 4vw, 3.4rem); }
+.price-cats--list { display: block; }
+.price-cats--list .price-cat {
+  display: grid; gap: 1rem 4rem;
+  padding: clamp(2rem, 4vw, 3rem) 0; margin: 0;
+  background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  scroll-margin-top: calc(var(--header-h-scrolled) + 1.5rem);
+}
+.price-cats--list .price-cat:first-child { border-top: 0; padding-top: 0; }
+.price-cats--list .price-cat::before { display: none; }
+.price-cats--list .price-cat__head { margin: 0; }
+.price-cats--list .price-cat .link-arrow { justify-self: start; margin: 0; }
+.price-cats--list .price-item:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 900px) {
+  .price-cats--list .price-cat { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); grid-template-rows: auto 1fr; }
+  .price-cats--list .price-cat__head { grid-column: 1; grid-row: 1; }
+  .price-cats--list .price-list { grid-column: 2; grid-row: 1 / span 2; }
+  .price-cats--list .price-cat .link-arrow { grid-column: 1; grid-row: 2; align-self: start; }
+}
+.price-cats--list .price-cat--dark { color: var(--brown); }
+.price-cats--list .price-cat--dark .price-item { border-color: var(--line); }
+.price-cats--list .price-cat--dark .price-item__meta, .price-cats--list .price-cat--dark .price-cat__head p, .price-cats--list .price-cat--dark .price-item__price small { color: var(--brown-muted); }
+.price-cats--list .price-cat--dark .price-item__meta .dur { color: var(--brown-soft); }
+
+/* ---------- Projectrijen op mobiel: kaart netjes in het midden ---------- */
+@media (max-width: 639px) {
+  .pf-track { grid-auto-columns: 84vw; padding-inline: 8vw; scroll-padding-inline: 8vw; gap: 4vw; }
+  .pf-track > * { scroll-snap-align: center; }
+}
+
+/* Toestemmingsvinkje: gewone leestekst, niet als veldlabel */
+.field label.check, label.check { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.55; color: var(--brown-soft); }
+
+/* Snelkoppelingen prijslijst: op de telefoon één rij die je opzij veegt */
+@media (max-width: 767px) {
+  .price-jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(var(--gutter, 20px) * -1); padding: 0.2rem var(--gutter, 20px); scroll-padding-inline: var(--gutter, 20px); }
+  .price-jump::-webkit-scrollbar { display: none; }
+  .price-jump > * { flex: none; }
+}

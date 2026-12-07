@@ -224,7 +224,11 @@ h4 { font-size: var(--fs-h4); line-height: 1.25; font-weight: 500; letter-spacin
 .btn--sm { min-height: 44px; padding: 0.7em 1.4em; font-size: 0.8rem; }
 .btn--block { width: 100%; }
 
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; justify-content: center; }
+/* Knoppen staan gecentreerd; alleen naast links uitgelijnde tekst op grote schermen links */
+@media (min-width: 900px) {
+  .hero .btn-row, .page-hero .btn-row, .split__text .btn-row, .section-head--split .btn-row, .contact-grid .btn-row { justify-content: flex-start; }
+}
 .btn-row--center { justify-content: center; }
 
 .link-arrow {
@@ -299,7 +303,7 @@ html.js .reveal--scale { transform: scale(0.96); }
 /* ---------- Lijniconen die zichzelf tekenen (svg.draw, zie main.js) ----------
    De paden in de sprite hebben pathLength="1"; stroke-dash* erft door naar <use>. */
 html.js svg.draw { stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; }
-html.js svg.draw.is-drawn { animation: icon-draw 3.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--reveal-delay, 0s) + 0.2s) forwards; }
+html.js svg.draw.is-drawn { animation: icon-draw 3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--reveal-delay, 0s) + 0.2s) forwards; }
 html.js svg.draw.is-done { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
 @keyframes icon-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {

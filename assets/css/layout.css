@@ -181,8 +181,8 @@ main { display: block; }
   border-radius: 999px;
   transition: color var(--t) var(--ease), border-color var(--t) var(--ease), background-color var(--t-fast);
 }
-.lang-toggle svg { width: 10px; height: 10px; transition: transform var(--t-fast) var(--ease); }
-.lang-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.lang-toggle svg:not(.flag) { width: 10px; height: 10px; transition: transform var(--t-fast) var(--ease); }
+.lang-toggle[aria-expanded='true'] svg:not(.flag) { transform: rotate(180deg); }
 .lang-toggle:hover { background: rgba(56, 49, 43, 0.06); }
 .site-header.is-scrolled .lang-toggle { color: var(--white); border-color: var(--line-light); }
 .site-header.is-scrolled .lang-toggle:hover { background: rgba(255, 255, 255, 0.08); }
@@ -606,3 +606,36 @@ body.menu-open .whatsapp-float { display: none; }
 
 /* Decoratieve randen mogen nooit horizontaal scrollen veroorzaken */
 main, .site-footer { overflow-x: clip; }
+
+/* Vlaggetjes in de taalkeuze */
+.flag { width: 20px; height: 14px; flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.lang-toggle { gap: 0.5rem; }
+.lang-option .flag { margin-right: 0.2rem; }
+
+/* WhatsApp-knop in de tegenovergestelde kleur van wat eronder ligt (main.js zet .is-on-dark) */
+.whatsapp-btn { transition: transform var(--t) var(--ease), background-color var(--t), color var(--t), border-color var(--t); }
+.whatsapp-float.is-on-dark .whatsapp-btn { background: var(--white); color: var(--brown); border-color: var(--white); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.5); }
+.whatsapp-float.is-on-dark .whatsapp-btn::after { border-color: var(--white); }
+.whatsapp-float.is-on-dark .whatsapp-btn:hover { background: var(--ivory); }
+
+/* Mobiel: ruimte voor de 3D-objecten boven de tekst (paginakop) en boven/onder de afsluiter */
+@media (max-width: 767px) {
+  .page-hero { padding-top: calc(6rem + 120px); }
+  .footer-cta { padding: 10.5rem 0 9.5rem; }
+}
+
+/* Footer op de telefoon: alles netjes gecentreerd en op één lijn */
+@media (max-width: 767px) {
+  .footer-main { text-align: center; gap: 2.6rem 1rem; padding-bottom: 2.6rem; }
+  .footer-brand img { margin-inline: auto; width: 190px; }
+  .footer-brand p { margin-inline: auto; }
+  .footer-brand .socials { justify-content: center; }
+  .footer-links { justify-items: center; }
+  .footer-links a:hover, .footer-contact a:hover { transform: none; }
+  .footer-contact { justify-items: center; margin-bottom: 0; }
+  .footer-main > :last-child { padding-top: 2rem; border-top: 1px solid var(--line-light); }
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 0.4rem;
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .footer-legal { justify-content: center; gap: 0 1.2rem; }
+  .footer-bottom p { margin: 0; order: 2; }
+}
