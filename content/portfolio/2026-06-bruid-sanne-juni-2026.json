@@ -1,21 +1,20 @@
 {
-  "title": "Bruid Sanne - juni 2026",
+  "title": "Winter wonderland - december 2026",
   "published": true,
   "featured": true,
-  "date": "2026-06-10",
-  "look": "bridal",
+  "date": "2026-12-15",
+  "look": "full-glam",
   "services": [
-    "bruiloft"
+    "evenement"
   ],
   "images": [
-    "https://beautifulbrideshop.nl/media/wysiwyg/Blog/Startpagina_Bruidsmake-up/bruids_makeup_smokey_eyes.jpg",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2xe4himRII2vBWYuNp4V0z-Cb2M0bRprHpR2IR85ed6u6kxsJiomotQE&s=10"
+    "/uploads/portfolio/2026-06-bruid-sanne-juni-2026/img_7855.jpeg"
   ],
   "nl": {
-    "title": "Make-up voor Bruid Sanne in Amsterdam"
+    "title": "Winter wonderland make-up voor Jamie"
   },
   "en": {
-    "title": "Make-up for Bruid Sanne in Amsterdam"
+    "title": "Winter wonderland make-up for Jamie"
   },
-  "logo": "/uploads/logos/images.jpeg"
+  "logo": ""
 }
