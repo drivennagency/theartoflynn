@@ -1,6 +1,26 @@
 {
   "projects": [
     {
+      "id": "2026-12-naturel-make-up-op-de-rijpere-huid",
+      "title": "Naturel make-up op de rijpere huid ",
+      "published": true,
+      "featured": false,
+      "date": "2026-12-17",
+      "look": "flawless",
+      "services": [
+        "fotoshoot"
+      ],
+      "images": [
+        "/uploads/portfolio/2026-12-naturel-make-up-op-de-rijpere-huid/img_7905.jpeg"
+      ],
+      "nl": {
+        "title": "Naturel make-up op de rijpere huid "
+      },
+      "en": {
+        "title": "Naturel make-up for the mature skin"
+      }
+    },
+    {
       "id": "2026-06-bruid-sanne-juni-2026",
       "title": "Winter wonderland - december 2026",
       "published": true,
